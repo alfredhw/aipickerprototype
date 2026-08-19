@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Fits? — Tool, Technique, Task, Circumstances | Iowa State University Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cardinal:#C8102E; --cardinal-dark:#9A0C23; --gold:#F1BE48;
+  --olive:#524727; --khaki:#9B945F; --tan:#CAC7A7; --forest:#3E4827;
+  --deepblue:#003D4C; --gray:#707372; --ink:#1A1A1A;
+  --paper:#FFFFFF; --wash:#FAF9F6; --rule:#E3E0D6;
+  --serif:'Merriweather',Georgia,'Times New Roman',serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+header.masthead{background:var(--cardinal);color:#fff;padding:34px 0 30px;border-bottom:6px solid var(--gold)}
+header.masthead .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.92;margin:0 0 10px;font-weight:700}
+header.masthead h1{font-family:var(--serif);font-weight:900;font-size:2.5rem;line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+header.masthead h1 .q{color:var(--gold)}
+header.masthead p.deck{margin:0;max-width:58ch;font-size:1.02rem;line-height:1.55;opacity:.96}
+
+/* rail */
+.rail{background:var(--wash);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+.rail ol{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0}
+.rail li{flex:1 1 auto;min-width:150px}
+.rail button{width:100%;background:none;border:0;border-bottom:3px solid transparent;font-family:var(--sans);font-size:.82rem;
+  padding:13px 10px;color:var(--gray);cursor:pointer;text-align:left;letter-spacing:.03em;font-weight:700}
+.rail button .n{display:inline-block;width:1.5em;color:var(--khaki)}
+.rail button[aria-current="step"]{color:var(--ink);border-bottom-color:var(--cardinal)}
+.rail button[disabled]{opacity:.45;cursor:not-allowed}
+.rail button:not([disabled]):hover{background:#fff;color:var(--ink)}
+
+main{padding:34px 0 90px}
+.step[hidden]{display:none}
+h2.sec{font-family:var(--serif);font-size:1.5rem;font-weight:900;margin:0 0 6px}
+p.sub{margin:0 0 22px;color:var(--gray);font-size:.95rem;max-width:64ch}
+.lede{font-family:var(--serif);font-size:1.1rem;line-height:1.75;color:#333;margin:0 0 26px;max-width:62ch}
+
+/* option lists */
+.opts{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.opt{width:100%;text-align:left;background:var(--paper);border:2px solid var(--rule);border-radius:6px;
+  padding:14px 16px;font-family:var(--sans);font-size:.98rem;line-height:1.45;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--khaki);background:var(--wash)}
+.opt:focus-visible{outline:3px solid var(--deepblue);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--cardinal);background:#FDF6F7;box-shadow:inset 0 0 0 1px var(--cardinal)}
+.opt .t{font-weight:700;display:block}
+.opt .d{display:block;color:var(--gray);font-size:.86rem;margin-top:3px}
+.opt[aria-pressed="true"] .d{color:#6a4c50}
+
+/* teaching interstitial */
+.unpack{border-left:5px solid var(--gold);background:var(--wash);padding:16px 18px;margin:18px 0 6px;border-radius:0 5px 5px 0}
+.unpack h3{font-family:var(--serif);font-size:1rem;margin:0 0 8px}
+.unpack p{margin:0 0 9px;font-size:.93rem;line-height:1.6}
+.unpack p:last-child{margin-bottom:0}
+.unpack ul{margin:8px 0 0;padding-left:20px;font-size:.93rem}
+.unpack li{margin-bottom:5px}
+
+/* nav */
+.nav{display:flex;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.btn{background:var(--cardinal);color:#fff;border:0;border-radius:5px;padding:12px 22px;font-size:.95rem;
+  font-weight:700;font-family:var(--sans);cursor:pointer}
+.btn:hover{background:var(--cardinal-dark)}
+.btn:disabled{background:var(--tan);color:#fff;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--gray);border:2px solid var(--rule)}
+.btn.ghost:hover{background:var(--wash);color:var(--ink);border-color:var(--khaki)}
+.btn:focus-visible{outline:3px solid var(--deepblue);outline-offset:2px}
+
+/* results */
+.banner{border:2px solid var(--gold);background:#FFFCF3;border-radius:6px;padding:16px 18px;margin:0 0 22px}
+.banner.stop{border-color:var(--cardinal);background:#FDF6F7}
+.banner h3{font-family:var(--serif);font-size:1.05rem;margin:0 0 7px}
+.banner p{margin:0 0 8px;font-size:.94rem}
+.banner p:last-child{margin:0}
+
+.grouphd{font-family:var(--serif);font-size:1.12rem;font-weight:900;margin:30px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--rule)}
+.grouphd .cnt{color:var(--gray);font-weight:400;font-size:.85rem;font-family:var(--sans)}
+.grouphd + p.gsub{margin:6px 0 14px;color:var(--gray);font-size:.88rem}
+
+.res{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin-bottom:12px;background:var(--paper)}
+.res.open{border-left:5px solid var(--forest)}
+.res.cond{border-left:5px solid var(--gold)}
+.res.closed{border-left:5px solid var(--gray);background:var(--wash)}
+.res.self{border-left:5px solid var(--deepblue);background:#F4F8F9}
+.res h4{font-family:var(--serif);font-size:1.08rem;margin:0 0 3px}
+.res .meta{font-size:.8rem;color:var(--gray);margin:0 0 10px;letter-spacing:.02em}
+.chip{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.chip.best{background:var(--forest);color:#fff}
+.chip.good{background:var(--khaki);color:#fff}
+.chip.cond{background:var(--gold);color:#3a2f00}
+.chip.no{background:var(--gray);color:#fff}
+.res ul.why{margin:0;padding-left:20px;font-size:.93rem;line-height:1.55}
+.res ul.why li{margin-bottom:6px}
+.res ul.why li b{font-weight:700}
+.tech{margin-top:12px;padding-top:11px;border-top:1px dashed var(--rule);font-size:.92rem}
+.tech b{font-family:var(--serif);font-size:.95rem}
+.getit{margin-top:9px;font-size:.85rem;color:var(--gray)}
+
+/* plan */
+.plan{border:2px solid var(--ink);border-radius:6px;padding:22px 24px;margin-top:14px;background:var(--paper)}
+.plan h3{font-family:var(--serif);font-size:1.25rem;margin:0 0 4px}
+.plan dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.94rem}
+.plan dt{font-weight:700;color:var(--gray);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.plan dd{margin:0}
+.copybar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.said{font-size:.85rem;color:var(--forest);font-weight:700;align-self:center}
+
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--gray);font-size:.83rem}
+footer p{margin:0 0 7px;max-width:70ch}
+code{background:var(--wash);padding:1px 5px;border-radius:3px;font-size:.88em}
+@media print{.rail,.nav,.copybar,header.masthead .deck{display:none}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Iowa State University Library · Prototype</p>
+    <h1>What Fits<span class="q">?</span></h1>
+    <p class="deck">You bring the task and the circumstances. This works out the tool and the technique &mdash; and tells you when the honest answer is <em>none of them</em>.</p>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Progress">
+  <div class="wrap">
+    <ol>
+      <li><button type="button" data-goto="0" aria-current="step"><span class="n">1</span>What are you doing?</button></li>
+      <li><button type="button" data-goto="1" disabled><span class="n">2</span>Which step?</button></li>
+      <li><button type="button" data-goto="2" disabled><span class="n">3</span>What's the setting?</button></li>
+      <li><button type="button" data-goto="3" disabled><span class="n">4</span>What goes in?</button></li>
+      <li><button type="button" data-goto="4" disabled><span class="n">5</span>What fits</button></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- STEP 0 -->
+  <section class="step" id="s0" aria-labelledby="h0">
+    <h2 class="sec" id="h0">What are you working on?</h2>
+    <p class="sub">Start broad. We'll narrow it in a moment &mdash; that narrowing is most of the point.</p>
+    <ul class="opts two" id="projList"></ul>
+    <div class="nav"><button class="btn" id="n0" disabled>Continue</button></div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="step" id="s1" hidden aria-labelledby="h1">
+    <h2 class="sec" id="h1">Which step are you actually on?</h2>
+    <p class="sub" id="s1sub"></p>
+    <div class="unpack">
+      <h3>Why this question comes first</h3>
+      <p>&ldquo;Write a paper&rdquo; is not a task. It is eight or nine tasks wearing a trench coat, and they have completely different answers. AI tends to be most useful at the <em>beginning</em> of a step &mdash; getting oriented, generating options, finding a structure &mdash; and least useful in the middle, where the actual thinking lives.</p>
+      <p>Pick the one you are on <em>right now</em>. Come back for the next one.</p>
+    </div>
+    <ul class="opts" id="taskList"></ul>
+    <div class="nav"><button class="btn ghost" data-back="0">Back</button><button class="btn" id="n1" disabled>Continue</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="s2" hidden aria-labelledby="h2h">
+    <h2 class="sec" id="h2h">What's the setting?</h2>
+    <p class="sub">Most people know this part. Fewer know what follows from it.</p>
+    <ul class="opts two" id="setList"></ul>
+    <div id="setUnpack"></div>
+    <ul class="opts" id="permList" hidden></ul>
+    <div class="nav"><button class="btn ghost" data-back="1">Back</button><button class="btn" id="n2" disabled>Continue</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="s3" hidden aria-labelledby="h3h">
+    <h2 class="sec" id="h3h">What are you putting into it?</h2>
+    <p class="sub">Not &ldquo;what is your data classification.&rdquo; Literally: what will you paste, upload, or type? Select everything that applies.</p>
+    <ul class="opts" id="inputList"></ul>
+    <div id="inputUnpack"></div>
+    <div class="nav"><button class="btn ghost" data-back="2">Back</button><button class="btn" id="n3">Show me what fits</button></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="s4" hidden aria-labelledby="h4h">
+    <h2 class="sec" id="h4h">What fits</h2>
+    <p class="sub" id="s4sub"></p>
+    <div id="results"></div>
+    <div class="nav"><button class="btn ghost" data-back="3">Change my answers</button><button class="btn ghost" id="restart">Start over</button></div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Prototype &mdash; not for publication.</b> Tool availability and data-classification claims are drawn from ai.iastate.edu and OVPR guidance and need re-verification from on campus before this goes anywhere. Task/tool judgments are adapted from the UND tool picker grid and need an ISU review pass.</p>
+    <p>Companion to <i>Now What? &mdash; An AI Decision Trainer</i>. Both are built on the same four factors: tool, technique, task, circumstances.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   THE DATA. Everything a librarian edits lives above the engine.
+   Tools are described by PROPERTIES, never by verdicts. Verdicts
+   are composed at runtime. Add a tool = add one record. A model
+   rename = edit one string. No prose cells to maintain.
+   ============================================================ */
+
+const TOOLS = [
+  { id:'gemini', name:'Google Gemini', vendor:'Google',
+    access:'isu', where:'gemini.google.com, signed in with your ISU account',
+    verify:'Hover the account icon to confirm the ISU account is the active one.',
+    tier:'confidential',
+    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
+        longContext:true, multimodal:true, code:true, corpus:'the open web' } },
+
+  { id:'copilot', name:'Microsoft Copilot', vendor:'Microsoft',
+    access:'isu', where:'copilot.microsoft.com or inside Word/Excel/Outlook, signed in with your ISU account',
+    verify:'Look for the green shield. No shield means you are not in the protected version.',
+    tier:'confidential',
+    p:{ web:true, deepResearch:false, scholarlyIndex:false, groundInDocs:'partial',
+        longContext:true, multimodal:true, code:true, corpus:'the open web and your Microsoft 365 files' } },
+
+  { id:'notebooklm', name:'Google NotebookLM', vendor:'Google',
+    access:'isu', where:'notebooklm.google.com, signed in with your ISU account',
+    verify:'Hover the account icon to confirm the ISU account is the active one.',
+    tier:'confidential',
+    p:{ web:false, deepResearch:false, scholarlyIndex:false, groundInDocs:true,
+        longContext:true, multimodal:false, code:false, corpus:'only the documents you give it' } },
+
+  { id:'chatgpt-free', name:'ChatGPT (free tier)', vendor:'OpenAI',
+    access:'free', where:'chatgpt.com with a personal account',
+    verify:'',
+    tier:'low',
+    p:{ web:true, deepResearch:false, scholarlyIndex:false, groundInDocs:'partial',
+        longContext:true, multimodal:true, code:true, corpus:'the open web' } },
+
+  { id:'studio', name:'ChatGPT Plus, Midjourney, Runway, Firefly', vendor:'via the AI Innovation Studio',
+    access:'lab', where:'AI Innovation Studio, Student Innovation Center room 3112',
+    verify:'Students, faculty and staff only. This is a different access path from ITS approval — do not assume the ISU data rules carry over.',
+    tier:'unverified',
+    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
+        longContext:true, multimodal:true, code:true, media:true, corpus:'the open web' } },
+
+  { id:'claude', name:'Claude', vendor:'Anthropic',
+    access:'personal', where:'claude.ai — personal account, free or paid',
+    verify:'Not an ISU-provisioned tool. Treat it as a personal, unapproved service.',
+    tier:'low',
+    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
+        longContext:true, multimodal:true, code:true, codeStrength:'high', corpus:'the open web' } },
+
+  { id:'consensus', name:'Consensus', vendor:'Consensus',
+    access:'personal', where:'consensus.app — personal account, free tier limited',
+    verify:'Not an ISU-provisioned tool.',
+    tier:'low',
+    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:false,
+        longContext:false, multimodal:false, code:false, corpus:'a scholarly index (broad topics are its strength)' } },
+
+  { id:'scite', name:'Scite', vendor:'Scite',
+    access:'personal', where:'scite.ai — subscription',
+    verify:'Not an ISU-provisioned tool.',
+    tier:'low',
+    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:false,
+        longContext:false, multimodal:false, code:false, lean:'STEM — thin in the humanities',
+        corpus:'a scholarly index with citation context' } },
+
+  { id:'scispace', name:'SciSpace', vendor:'SciSpace',
+    access:'personal', where:'typeset.io — subscription',
+    verify:'Not an ISU-provisioned tool.',
+    tier:'low',
+    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:'partial',
+        longContext:false, multimodal:false, code:false, lean:'decent humanities coverage',
+        corpus:'a scholarly index' } },
+
+  { id:'quicksearch', name:'The Library’s databases (QuickSearch)', vendor:'Iowa State University Library',
+    access:'isu', where:'lib.iastate.edu — no AI required, and a librarian comes free',
+    verify:'',
+    tier:'confidential',
+    notAI:true,
+    p:{ web:false, deepResearch:false, scholarlyIndex:true, groundInDocs:false,
+        longContext:false, multimodal:false, code:false, authoritative:true,
+        corpus:'licensed scholarly databases, indexed by humans and vendors rather than predicted' } }
+];
+
+/* Projects -> the steps inside them. `self:true` marks a step where the
+   honest recommendation is to do it yourself. */
+const PROJECTS = [
+  { id:'paper', label:'Write a paper or report', d:'An essay, lab report, thesis chapter, memo',
+    steps:['orient','findsources','narrow','outline','draft','revise','cite'] },
+  { id:'litreview', label:'Do a literature review', d:'Survey what has been published on something',
+    steps:['orient','findsources','screen','compare','synthesize','cite'] },
+  { id:'docs', label:'Make sense of documents I already have', d:'A stack of PDFs, a long report, meeting notes',
+    steps:['summarize','compare','extract','translate'] },
+  { id:'study', label:'Study or learn something', d:'Prep for an exam, get up to speed in a new area',
+    steps:['orient','quizme','translate','probe'] },
+  { id:'code', label:'Write or fix code', d:'A script, an analysis, something that broke',
+    steps:['codegen','debug','explaincode'] },
+  { id:'data', label:'Work with data', d:'A spreadsheet, a dataset, a chart',
+    steps:['dataclean','dataviz','datainterp'] },
+  { id:'make', label:'Make something visual or media', d:'Slides, an image, a video, a poster',
+    steps:['media','imageread'] },
+  { id:'comm', label:'Write to other people', d:'Email, outreach, a grant blurb, a newsletter',
+    steps:['brainstorm','draft','revise'] },
+  { id:'explore', label:'I’m just curious what these things can do', d:'No particular task yet',
+    steps:['probe','orient','brainstorm'] }
+];
+
+const TASKS = {
+  orient:      { label:'Get oriented to an unfamiliar topic', d:'You need the lay of the land and the vocabulary.',
+                 needs:['web'], loves:['deepResearch','scholarlyIndex'] },
+  findsources: { label:'Find scholarly sources', d:'You need real, citable, existing literature.',
+                 needs:['scholarlyIndex'], loves:['authoritative'], fabrication:true },
+  screen:      { label:'Screen a pile of results down to what matters', d:'You have 200 hits and need 30.',
+                 needs:['longContext'], loves:['scholarlyIndex'] },
+  narrow:      { label:'Narrow a broad question into an arguable one', d:'From "social media and teens" to something you can actually defend.',
+                 needs:[], loves:['deepResearch'], technique:'interview' },
+  outline:     { label:'Find a structure for what you already have', d:'You have the pieces; you need the order.',
+                 needs:[], loves:['longContext'] },
+  draft:       { label:'Produce the actual prose', d:'Turning your thinking into paragraphs.',
+                 needs:[], self:true },
+  revise:      { label:'Revise and tighten your own writing', d:'You wrote it; you want it sharper.',
+                 needs:[], loves:['longContext'] },
+  cite:        { label:'Wrangle citations and references', d:'Extract, format, get them into Zotero.',
+                 needs:['longContext'], verifyEach:true },
+  summarize:   { label:'Summarize documents you already have', d:'Long things, shorter.',
+                 needs:['longContext'], loves:['groundInDocs'] },
+  compare:     { label:'Compare several documents against each other', d:'What do these six sources disagree about?',
+                 needs:['longContext'], loves:['groundInDocs'] },
+  synthesize:  { label:'Synthesize a body of literature into an argument', d:'The claim that ties it together.',
+                 needs:[], self:true },
+  extract:     { label:'Pull specific facts or data out of documents', d:'Every sample size, every date, into a table.',
+                 needs:['longContext'], loves:['groundInDocs'], verifyEach:true },
+  translate:   { label:'Make dense text easier to understand', d:'Plain-language version of something forbidding.',
+                 needs:[], loves:['longContext'] },
+  quizme:      { label:'Quiz yourself on material you are learning', d:'Active recall, one question at a time.',
+                 needs:[], loves:['groundInDocs'], technique:'quiz' },
+  probe:       { label:'Test where a tool is reliable and where it is not', d:'Find the edges before you trust it.',
+                 needs:[], technique:'probe' },
+  brainstorm:  { label:'Generate options you have not thought of', d:'Ten alternatives, including bad ones.',
+                 needs:[] },
+  codegen:     { label:'Write a script or small program', d:'Something that does not exist yet.',
+                 needs:['code'], loves:['codeStrength'] },
+  debug:       { label:'Fix code that is broken', d:'It runs wrong, or does not run.',
+                 needs:['code'], loves:['codeStrength'] },
+  explaincode: { label:'Understand code someone else wrote', d:'Walk me through what this does.',
+                 needs:['code'] },
+  dataclean:   { label:'Clean or restructure a dataset', d:'Messy rows into usable ones.',
+                 needs:['code'] },
+  dataviz:     { label:'Build a chart or visualization', d:'Make the numbers legible.',
+                 needs:['code'] },
+  datainterp:  { label:'Interpret what the data actually means', d:'The inference, not the chart.',
+                 needs:[], self:true },
+  media:       { label:'Generate images, video, or slide media', d:'Visual assets from a description.',
+                 needs:['media'] },
+  imageread:   { label:'Read information out of an image or figure', d:'What does this chart/scan/photo show?',
+                 needs:['multimodal'] }
+};
+
+const SETTINGS = [
+  { id:'course', label:'Coursework', d:'A class I am taking',
+    unpack:{ h:'What follows from &ldquo;it’s for a class&rdquo;',
+      html:'<p>The governing rule is not the university’s and it is not the library’s. <b>It is your instructor’s.</b> Iowa State has no AI-specific academic misconduct rule and no required syllabus statement — AI falls under the existing standard for unauthorized assistance, and policy is set course by course.</p>'+
+           '<p>Two things people miss: a syllabus that <em>permits</em> AI usually also <em>obliges</em> you to disclose it, and permission on one assignment does not carry to the next.</p>' } },
+  { id:'research', label:'Research', d:'A study, thesis, grant, or manuscript',
+    unpack:{ h:'What follows from &ldquo;it’s research&rdquo;',
+      html:'<p>You are under <b>two independent layers of rules</b>, and the more restrictive one governs.</p>'+
+           '<ul><li><b>Layer one — Iowa State.</b> Data classification determines which tools you may use at all.</li>'+
+           '<li><b>Layer two — everyone else.</b> Publisher licenses, IRB protocols, consent language, journal reviewer agreements, funder terms. None of these care what ITS approved.</li></ul>'+
+           '<p>This is where competent people go wrong: they check layer one, find a green light, and never learn layer two existed. OVPR’s position is blunt — uploading research material to a public AI tool is equivalent to releasing it publicly.</p>' } },
+  { id:'job', label:'Work', d:'My job, on or off campus',
+    unpack:{ h:'What follows from &ldquo;it’s for work&rdquo;',
+      html:'<p>If the work is at Iowa State, data classification applies and your unit may have added rules on top. If the work is off campus, your employer’s policy governs and it may be stricter, or may not exist yet — which is not the same as permission.</p>'+
+           '<p>Ask early whether anything you touch is someone else’s confidential information. Personnel matters, unreleased figures, client data, anything under NDA.</p>' } },
+  { id:'personal', label:'Personal', d:'My own life, my own curiosity',
+    unpack:{ h:'What follows from &ldquo;it’s personal&rdquo;',
+      html:'<p>The institutional layers mostly fall away, which is genuinely freeing — this is the best place to experiment and build intuition.</p>'+
+           '<p>What does not fall away: consumer tools carry <b>none</b> of an institution’s protections. No enterprise agreement, no data-classification tier, no one negotiating terms on your behalf. Your own medical, financial, and family information deserves the same caution you would give someone else’s.</p>' } },
+  { id:'community', label:'Community or public-facing', d:'A nonprofit, a co-op, a newsletter, a board',
+    unpack:{ h:'What follows from &ldquo;it’s for the community&rdquo;',
+      html:'<p>You face the same four problems as campus users with none of the institutional protections — and the ISU-approved tools generally require an ISU login you do not have.</p>'+
+           '<p>Two things that help: Parks Library is open to Iowa residents, and ISU Extension runs community-facing AI programming. The AI Innovation Studio is <em>not</em> open to community members.</p>' } }
+];
+
+const PERMS = [
+  { id:'allowed',  label:'The syllabus allows AI for this', d:'Explicitly permitted, in writing' },
+  { id:'limited',  label:'Allowed, but only for certain things', d:'Brainstorming yes, drafting no — that kind of thing' },
+  { id:'banned',   label:'The syllabus prohibits AI for this', d:'Explicitly not permitted' },
+  { id:'silent',   label:'The syllabus doesn’t mention it', d:'Nothing either way' },
+  { id:'unknown',  label:'I haven’t actually looked', d:'The honest answer, most of the time' }
+];
+
+const INPUTS = [
+  { id:'nothing', label:'Nothing sensitive', d:'Public information, my own general questions', clears:true },
+  { id:'mywork',  label:'My own unpublished work', d:'A draft, my notes, my code, my thesis chapter' },
+  { id:'licensed',label:'Articles or PDFs from the Library’s databases', d:'Anything you got through a subscription' },
+  { id:'people',  label:'Information about identifiable people', d:'Interview transcripts, survey responses, student or patient data' },
+  { id:'confid',  label:'Institutional confidential information', d:'Unreleased data, personnel matters, anything under agreement' },
+  { id:'thirdparty', label:'Someone else’s unpublished work', d:'A manuscript under review, a colleague’s draft, a student paper' }
+];
+
+const INPUT_RULES = {
+  licensed: { level:'caution', h:'The licensed-content question',
+    html:'<p>This is the question almost nobody answers, so here it is plainly: whether you may feed a licensed PDF to an AI tool is governed by <b>the publisher’s license terms</b>, not by Iowa State’s AI policy. A tool being approved for Confidential data tells you nothing about whether the contract permits it.</p>'+
+         '<p>Terms vary by publisher and some are actively changing. If it matters, <b>ask a librarian</b> — we are the ones who can read the license. Grounding tools that keep your documents in a closed workspace are lower-risk than pasting into an open chat, but lower-risk is not the same as permitted.</p>' },
+  people: { level:'stop', h:'Information about identifiable people',
+    html:'<p>If this is research, the governing document is your <b>IRB protocol and your consent language</b>, and they were probably written before AI tools were a question. Sending participant data to a third-party service is a change in data flow. That usually needs a protocol amendment <em>before</em>, not after.</p>'+
+         '<p>De-identifying first is often the right move. So is asking whether the tool needs the real data at all — you can frequently send the <em>shape</em> of the problem instead of the data.</p>' },
+  confid: { level:'stop', h:'Institutional confidential information',
+    html:'<p>Only tools approved for Confidential data, only while signed in with your ISU account. Signed out, the same website is a different service with different terms. The login is the whole protection.</p>' },
+  thirdparty: { level:'stop', h:'Someone else’s unpublished work',
+    html:'<p>It is not yours to share, and the strongest constraint is usually contractual. If you are peer reviewing, the journal’s reviewer agreement almost certainly forbids uploading the manuscript anywhere — and that holds even when the tool is fully ISU-approved. <b>Institutional approval is not contractual permission.</b> These are separate layers and the more restrictive governs.</p>' },
+  mywork: { level:'note', h:'Your own unpublished work',
+    html:'<p>Lower stakes, but worth a thought: if you intend to publish it, check whether your target venue or funder has anything to say. And if the work involves anyone else — a co-author, a collaborator, an advisor — the decision is not only yours.</p>' }
+};
+
+const TECHNIQUES = {
+  interview: { n:'Make it interview you first',
+    d:'Instead of asking for an answer, ask it to ask <em>you</em> five questions about what you are trying to do, then work from your answers. Most bad output is caused by missing context, and this is the cheapest way to supply it.' },
+  quiz:      { n:'Make it quiz you, one question at a time',
+    d:'&ldquo;Ask me one question at a time about this material, wait for my answer, then tell me what I missed.&rdquo; Reading a summary feels like learning. Being asked actually is.' },
+  probe:     { n:'Benchmark it against something you already know',
+    d:'Pick a subject you have genuinely mastered. Ask it to teach you as a beginner. Where it is excellent and where it is confidently wrong is your map of this tool — and you can only draw that map in territory you already know.' },
+  ground:    { n:'Ground it in your own documents',
+    d:'Give it the sources rather than letting it reach for its own. Everything it says should be traceable to something you handed it.' },
+  delta:     { n:'Reason it out first, then compare',
+    d:'Write your own answer before you look at its answer. The gap between them is the only part worth studying — and you cannot see the gap if you never wrote yours down.' },
+  iterate:   { n:'Expect the first answer to be the worst one',
+    d:'The opening response is a starting position. Tell it what is wrong and why. Three rounds beats one long prompt.' },
+  verify:    { n:'Verify every item separately, and not by asking the tool',
+    d:'Ask a model whether its own citation is real and it will generally tell you yes. Check each one in QuickSearch or Google Scholar instead. One fabricated source in a reference list costs more than the time you saved.' },
+  open:      { n:'Ask for the case against, not just the case for',
+    d:'&ldquo;Prove that X is true&rdquo; will filter out contradictory evidence, because that is what you asked for. Ask for supporting and opposing evidence in the same breath.' }
+};
+
+/* ============================================================
+   ENGINE
+   ============================================================ */
+
+const S = { project:null, task:null, setting:null, perm:null, inputs:[] };
+let stepIdx = 0;
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+function optBtn(id, title, desc, pressed){
+  return `<li><button type="button" class="opt" data-id="${id}" aria-pressed="${pressed?'true':'false'}">
+    <span class="t">${title}</span>${desc?`<span class="d">${desc}</span>`:''}</button></li>`;
+}
+
+/* ---- step 0: project ---- */
+function renderProjects(){
+  $('#projList').innerHTML = PROJECTS.map(p => optBtn(p.id, esc(p.label), esc(p.d), S.project===p.id)).join('');
+  $('#projList').onclick = e => {
+    const b = e.target.closest('.opt'); if(!b) return;
+    S.project = b.dataset.id; S.task = null;
+    renderProjects(); $('#n0').disabled = false;
+  };
+}
+
+/* ---- step 1: task ---- */
+function renderTasks(){
+  const proj = PROJECTS.find(p => p.id === S.project);
+  $('#s1sub').innerHTML = `You said: <b>${esc(proj.label)}</b>. Here is what that actually breaks into.`;
+  $('#taskList').innerHTML = proj.steps.map(id => {
+    const t = TASKS[id];
+    return optBtn(id, esc(t.label), esc(t.d), S.task===id);
+  }).join('');
+  $('#taskList').onclick = e => {
+    const b = e.target.closest('.opt'); if(!b) return;
+    S.task = b.dataset.id; renderTasks(); $('#n1').disabled = false;
+  };
+}
+
+/* ---- step 2: setting + permission ---- */
+function renderSettings(){
+  $('#setList').innerHTML = SETTINGS.map(s => optBtn(s.id, esc(s.label), esc(s.d), S.setting===s.id)).join('');
+  const set = SETTINGS.find(s => s.id === S.setting);
+  $('#setUnpack').innerHTML = set ? `<div class="unpack"><h3>${set.unpack.h}</h3>${set.unpack.html}</div>` : '';
+  const needPerm = S.setting === 'course';
+  $('#permList').hidden = !needPerm;
+  if(needPerm){
+    $('#permList').innerHTML = `<li><p class="sub" style="margin:14px 0 4px">So: what does the syllabus say about this assignment?</p></li>` +
+      PERMS.map(p => optBtn(p.id, esc(p.label), esc(p.d), S.perm===p.id)).join('');
+  }
+  $('#n2').disabled = !(S.setting && (!needPerm || S.perm));
+}
+
+/* ---- step 3: inputs ---- */
+function renderInputs(){
+  $('#inputList').innerHTML = INPUTS.map(i => optBtn(i.id, esc(i.label), esc(i.d), S.inputs.includes(i.id))).join('');
+  const blocks = S.inputs.filter(id => INPUT_RULES[id]).map(id => {
+    const r = INPUT_RULES[id];
+    return `<div class="unpack" style="border-left-color:${r.level==='stop'?'var(--cardinal)':r.level==='caution'?'var(--gold)':'var(--khaki)'}">
+      <h3>${r.h}</h3>${r.html}</div>`;
+  }).join('');
+  $('#inputUnpack').innerHTML = blocks;
+}
+
+/* ---- the evaluator ---- */
+function evaluate(tool){
+  const task = TASKS[S.task];
+  const why = [];
+  let level = 'open', grade = 'good';
+
+  // --- permission layer: hard blocks first ---
+  if(S.setting === 'course' && S.perm === 'banned'){
+    return { level:'closed', grade:'no', why:[
+      `<b>The syllabus is the governing layer.</b> It prohibits AI for this assignment, and no property of ${esc(tool.name)} changes that. Institutional approval is not instructor permission.`
+    ]};
+  }
+
+  const sensitive = S.inputs.some(i => ['confid','people','thirdparty'].includes(i));
+  if(sensitive && tool.tier !== 'confidential'){
+    const label = S.inputs.includes('confid') ? 'institutional confidential information'
+                : S.inputs.includes('people') ? 'information about identifiable people'
+                : 'someone else’s unpublished work';
+    return { level:'closed', grade:'no', why:[
+      `<b>Not approved for what you are putting in.</b> You are handling ${label}, and ${esc(tool.name)} is ${tool.tier==='low'?'approved for low-sensitivity data only':'not verified for sensitive data'}. This is a closed door, not a judgment call.`
+    ]};
+  }
+  if(S.inputs.includes('thirdparty') && tool.tier === 'confidential'){
+    level = 'cond'; grade = 'cond';
+    why.push(`<b>Approved is not the same as permitted.</b> ${esc(tool.name)} clears Iowa State’s data rules, but a reviewer agreement or a colleague’s trust is a second layer that ITS does not speak for. Check the contract before the capability.`);
+  }
+  if(S.inputs.includes('people') && tool.tier === 'confidential'){
+    level = 'cond'; grade = 'cond';
+    why.push(`<b>Approved, and still contingent on your protocol.</b> ${esc(tool.name)} is cleared for Confidential data when you are signed in with ISU credentials — but your IRB protocol and consent language govern independently, and they are what you have to satisfy.`);
+  }
+  if(S.inputs.includes('licensed') && !tool.notAI){
+    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
+    why.push(tool.p.groundInDocs === true
+      ? `<b>Licensed content: lower risk here, but still a license question.</b> ${esc(tool.name)} keeps your documents inside a workspace rather than sending them into an open chat, which is the better shape. Whether the license permits it at all is still a question for a librarian.`
+      : `<b>Licensed content: check the license, not the AI policy.</b> Uploading subscription PDFs to ${esc(tool.name)} is governed by the publisher’s terms. The tool’s data tier is irrelevant to that question.`);
+  }
+  if(S.setting === 'course' && S.perm === 'unknown'){
+    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
+    why.push(`<b>Read the syllabus first.</b> Everything below is provisional until you know what your instructor actually said. This takes two minutes and it is the layer most likely to bite you.`);
+  }
+  if(S.setting === 'course' && S.perm === 'silent'){
+    why.push(`<b>Silence is not permission.</b> The syllabus says nothing, which means you should ask — and ask about <em>this</em> assignment, not about the course in general.`);
+  }
+  if(S.setting === 'community' && tool.access === 'isu' && tool.id !== 'quicksearch'){
+    return { level:'closed', grade:'no', why:[
+      `<b>Requires an ISU login you do not have.</b> ${esc(tool.name)} is protected by the university sign-in, and the protections come from that sign-in. Extension’s community programming and Parks Library are the doors that are actually open to you.`
+    ]};
+  }
+  if(S.setting === 'community' && tool.access === 'lab'){
+    return { level:'closed', grade:'no', why:[
+      `<b>Not open to community members.</b> The AI Innovation Studio serves students, faculty and staff only.`
+    ]};
+  }
+
+  // --- capability layer ---
+  for(const need of (task.needs || [])){
+    if(!tool.p[need]){
+      const reasons = {
+        scholarlyIndex: `<b>Does not search a scholarly index.</b> ${esc(tool.name)} searches ${esc(tool.p.corpus)}. It can help you decide <em>what</em> to look for, but any citation it hands you is a prediction of what a citation looks like, not a record of one that exists.`,
+        code:      `<b>Does not generate code.</b> ${esc(tool.name)} is built for ${esc(tool.p.corpus)}.`,
+        multimodal:`<b>Cannot read images.</b> ${esc(tool.name)} handles text only.`,
+        media:     `<b>Does not generate images or video.</b>`,
+        longContext:`<b>Not built to hold long documents.</b> ${esc(tool.name)} works over ${esc(tool.p.corpus)} rather than over material you supply.`,
+        web:       `<b>Does not search the web.</b> ${esc(tool.name)} works only from ${esc(tool.p.corpus)}.`
+      };
+      return { level:'closed', grade:'no', why:[ reasons[need] || `<b>Not suited to this task.</b>` ]};
+    }
+  }
+
+  for(const love of (task.loves || [])){
+    if(tool.p[love]){
+      grade = (grade === 'cond') ? 'cond' : 'best';
+      const praise = {
+        deepResearch: `<b>Has a deeper research mode</b> — and that mode is doing most of the work. The ordinary chat answer for this task is noticeably weaker, so make sure you have actually switched into it.`,
+        scholarlyIndex: `<b>Searches real literature</b> rather than predicting what literature sounds like. Its answers point at records that exist.`,
+        groundInDocs: `<b>Works only from what you give it</b>, which is exactly right here. Nothing it says should come from outside your stack, and that makes it checkable.`,
+        authoritative: `<b>Nothing is generated.</b> Every result is a record a human or a vendor put there. Slower to skim, impossible to fabricate.`,
+        codeStrength: `<b>Strongest of these for someone still learning to code</b> — it explains as it goes rather than just emitting a block.`,
+        longContext: `<b>Handles long material well</b>, including book-length texts and large stacks.`
+      };
+      if(praise[love]) why.push(praise[love]);
+    }
+  }
+
+  if(S.inputs.includes('licensed') && tool.notAI){
+    why.push(`<b>This is what the license is <em>for</em>.</b> Reading, searching and downloading subscription content through the Library is the permitted use. The license question only arises when the content leaves for somewhere else.`);
+  }
+  if(tool.p.lean) why.push(`<b>Coverage is uneven:</b> ${esc(tool.p.lean)}. Check that your field is one it actually indexes before you trust an empty result.`);
+
+  if(task.fabrication && !tool.p.scholarlyIndex && !tool.notAI){
+    why.push(`<b>Absence of results means nothing here.</b> If it does not surface a paper, that tells you about its corpus, not about the literature.`);
+  }
+
+  if(tool.tier === 'confidential' && tool.verify && level !== 'closed'){
+    why.push(`<b>The sign-in is the protection.</b> ${esc(tool.verify)} Signed out, it is a different service with different terms.`);
+  }
+  if(tool.tier === 'unverified'){
+    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
+    why.push(`<b>Different access path, different rules.</b> ${esc(tool.verify)}`);
+  }
+  if(tool.access === 'personal' && !S.inputs.includes('nothing') && level !== 'closed'){
+    why.push(`<b>Personal subscription territory.</b> Nobody at Iowa State negotiated terms on your behalf here, and the cost is yours. Worth knowing that the tools best at finding literature are largely the ones the university does not provide.`);
+  }
+
+  if(!why.length) why.push(`<b>Workable, unremarkable.</b> Nothing about ${esc(tool.name)} makes it the obvious pick for this, and nothing rules it out.`);
+  return { level, grade, why };
+}
+
+function pickTechniques(tool){
+  const task = TASKS[S.task];
+  const out = [];
+  if(task.technique) out.push(TECHNIQUES[task.technique]);
+  if(task.verifyEach || task.fabrication) out.push(TECHNIQUES.verify);
+  if(tool.p.groundInDocs === true) out.push(TECHNIQUES.ground);
+  if(['narrow','outline','brainstorm','synthesize','datainterp'].includes(S.task)) out.push(TECHNIQUES.open);
+  if(['orient','summarize','compare','translate'].includes(S.task)) out.push(TECHNIQUES.delta);
+  if(!out.length) out.push(TECHNIQUES.iterate);
+  return out.slice(0,2);
+}
+
+function buildHandoff(tool){
+  const task = TASKS[S.task];
+  const set = SETTINGS.find(s => s.id === S.setting);
+  return `I'm working on: ${task.label.toLowerCase()}.\n`+
+    `Setting: ${set.label.toLowerCase()}.\n\n`+
+    `Before you answer anything, ask me five questions about my situation, my constraints, and what I already know. `+
+    `Wait for my answers. Then give me your response, and tell me which parts of it I should verify myself and how.`;
+}
+
+function renderResults(){
+  const task = TASKS[S.task];
+  const set = SETTINGS.find(s => s.id === S.setting);
+  $('#s4sub').innerHTML = `<b>${esc(task.label)}</b> &middot; ${esc(set.label.toLowerCase())}${S.perm?` &middot; syllabus: ${esc(PERMS.find(p=>p.id===S.perm).label.toLowerCase())}`:''}`;
+
+  let html = '';
+
+  if(S.setting === 'course' && S.perm === 'banned'){
+    html += `<div class="banner stop"><h3>Start here</h3>
+      <p>Your instructor prohibited AI for this assignment. That is the end of the analysis — everything below is closed, and the reasons are shown so you can see <em>why</em> the rule is the rule rather than just that it exists.</p>
+      <p>Worth knowing: this is not a punishment. The steps below are where the intellectual skill actually gets built, which is usually exactly why an instructor fences them off.</p></div>`;
+  } else if(S.setting === 'course' && S.perm === 'unknown'){
+    html += `<div class="banner"><h3>One thing first</h3>
+      <p>You have not checked the syllabus. Everything below is provisional — and the syllabus is both the layer most likely to cause you a problem and the one that takes the least time to resolve.</p></div>`;
+  }
+
+  // non-use card
+  if(task.self){
+    html += `<div class="grouphd">Before the tools <span class="cnt">the honest answer</span></div>`;
+    html += `<div class="res self"><h4>Do this part yourself<span class="chip best">Recommended</span></h4>
+      <p class="meta">No tool required</p>
+      <ul class="why">
+        <li><b>This step <em>is</em> the work.</b> ${esc(task.label)} is not a bottleneck on the way to thinking — it is the thinking. Generating a correct-looking version of it does not produce the understanding, and the understanding is the part you are actually being paid or graded for.</li>
+        <li><b>Choosing not to use a tool is a competence, not a failure.</b> Knowing when the tool does not belong is part of what it means to be good at this, and it is an explicit part of how AI literacy gets defined in the literature.</li>
+        <li><b>If you want AI nearby anyway:</b> use it on the step <em>before</em> this one, or afterward as a reader — &ldquo;what is the weakest link in this argument?&rdquo; &mdash; rather than as the author.</li>
+      </ul></div>`;
+  }
+
+  const evals = TOOLS.map(t => ({ tool:t, ev:evaluate(t) }));
+  const order = { best:0, good:1, cond:2, no:3 };
+  const open = evals.filter(e => e.ev.level === 'open').sort((a,b)=>order[a.ev.grade]-order[b.ev.grade]);
+  const cond = evals.filter(e => e.ev.level === 'cond');
+  const closed = evals.filter(e => e.ev.level === 'closed');
+
+  const group = (list, cls, title, sub) => {
+    if(!list.length) return '';
+    let h = `<div class="grouphd">${title} <span class="cnt">${list.length}</span></div>`;
+    if(sub) h += `<p class="gsub">${sub}</p>`;
+    h += list.map(({tool, ev}) => {
+      const techs = (cls === 'closed') ? [] : pickTechniques(tool);
+      return `<div class="res ${cls}">
+        <h4>${esc(tool.name)}<span class="chip ${ev.grade}">${
+          ev.grade==='best'?'Strong fit':ev.grade==='good'?'Workable':ev.grade==='cond'?'Conditional':'Not this'
+        }</span></h4>
+        <p class="meta">${esc(tool.vendor)} &middot; ${esc(tool.where)}</p>
+        <ul class="why">${ev.why.map(w=>`<li>${w}</li>`).join('')}</ul>
+        ${techs.length?`<div class="tech"><b>Technique that matters here:</b> ${techs.map(t=>`<br>&mdash; <b>${t.n}.</b> ${t.d}`).join('')}</div>`:''}
+        ${cls!=='closed' && !tool.notAI?`<div class="copybar"><button class="btn ghost handoff" data-tool="${tool.id}" style="padding:8px 14px;font-size:.85rem">Copy an opening prompt for ${esc(tool.name.split(' (')[0])}</button></div>`:''}
+      </div>`;
+    }).join('');
+    return h;
+  };
+
+  html += group(open, 'open', 'Open to you', 'Cleared on the rules you gave, and capable of the task.');
+  html += group(cond, 'cond', 'Conditional', 'Possible, but something has to be resolved first — and the condition is the part worth reading.');
+  html += group(closed, 'closed', 'Closed, and why', 'Kept visible on purpose. A tool that is wrong for a reason teaches more than a tool that quietly disappears from a list.');
+
+  // the plan
+  const bestPick = open[0] || cond[0];
+  html += `<div class="plan">
+    <h3>Your plan</h3>
+    <p class="sub" style="margin:2px 0 0">Save or print this. It is the artifact, not the recommendation.</p>
+    <dl>
+      <dt>Task</dt><dd>${esc(task.label)} &mdash; <span style="color:var(--gray)">${esc(task.d)}</span></dd>
+      <dt>Circumstances</dt><dd>${esc(set.label)}${S.perm?`, syllabus ${esc(PERMS.find(p=>p.id===S.perm).label.toLowerCase())}`:''}${S.inputs.length?`; inputs include ${S.inputs.map(i=>esc(INPUTS.find(x=>x.id===i).label.toLowerCase())).join(', ')}`:''}</dd>
+      <dt>Tool</dt><dd>${task.self?'<b>None — this step is yours.</b> ':''}${bestPick?esc(bestPick.tool.name):'Nothing on this list clears it.'}</dd>
+      <dt>Technique</dt><dd>${bestPick?pickTechniques(bestPick.tool).map(t=>esc(t.n)).join('; '):'—'}</dd>
+      <dt>How I’ll check</dt><dd>${task.fabrication||task.verifyEach?'Verify every citation independently in QuickSearch or Google Scholar — not by asking the tool.':'Compare against a source I did not get from the tool, before anything leaves my hands.'}</dd>
+      <dt>Still to resolve</dt><dd>${
+        [ S.perm==='unknown'?'Read the syllabus':'',
+          S.perm==='silent'?'Ask the instructor about this assignment specifically':'',
+          S.inputs.includes('licensed')?'Ask a librarian about the publisher license':'',
+          S.inputs.includes('people')?'Check the IRB protocol and consent language':'',
+          S.inputs.includes('thirdparty')?'Read the reviewer or collaboration agreement':''
+        ].filter(Boolean).map(esc).join(' &middot; ') || 'Nothing outstanding.'}</dd>
+    </dl>
+    <div class="copybar">
+      <button class="btn" id="copyPlan">Copy this plan</button>
+      <button class="btn ghost" onclick="window.print()">Print</button>
+      <span class="said" id="said" hidden>Copied.</span>
+    </div>
+  </div>`;
+
+  $('#results').innerHTML = html;
+
+  $('#copyPlan').onclick = () => {
+    const txt = $('.plan').innerText.replace(/\n{3,}/g,'\n\n');
+    navigator.clipboard.writeText(txt).then(()=>{ $('#said').hidden = false; setTimeout(()=>$('#said').hidden=true, 2200); });
+  };
+  $$('.handoff').forEach(b => b.onclick = () => {
+    const tool = TOOLS.find(t => t.id === b.dataset.tool);
+    /* LIVE-MODEL TWIN: on the self-hosted build, this same handler calls the
+       model and renders the reply inline. On the public build it copies the
+       prompt so the user runs it in their own ISU tool. Same prompt, same
+       button, different transport. */
+    navigator.clipboard.writeText(buildHandoff(tool)).then(()=>{
+      const o = b.textContent; b.textContent = 'Copied — paste it into ' + tool.name.split(' (')[0];
+      setTimeout(()=>b.textContent = o, 2600);
+    });
+  });
+}
+
+/* ---- navigation ---- */
+function go(i){
+  stepIdx = i;
+  $$('.step').forEach((s,n) => s.hidden = (n !== i));
+  $$('.rail button').forEach((b,n) => {
+    b.setAttribute('aria-current', n===i ? 'step' : 'false');
+    if(n <= i) b.disabled = false;
+  });
+  if(i===1) renderTasks();
+  if(i===2) renderSettings();
+  if(i===3) renderInputs();
+  if(i===4) renderResults();
+  window.scrollTo({top:0, behavior:'instant'});
+  const h = $('#s'+i).querySelector('h2'); if(h){ h.tabIndex = -1; h.focus(); }
+}
+
+$('#n0').onclick = () => go(1);
+$('#n1').onclick = () => go(2);
+$('#n2').onclick = () => go(3);
+$('#n3').onclick = () => go(4);
+$$('[data-back]').forEach(b => b.onclick = () => go(+b.dataset.back));
+$$('.rail button').forEach(b => b.onclick = () => { if(!b.disabled) go(+b.dataset.goto); });
+$('#restart').onclick = () => {
+  S.project=null; S.task=null; S.setting=null; S.perm=null; S.inputs=[];
+  $$('.rail button').forEach((b,n)=>{ if(n>0) b.disabled = true; });
+  renderProjects(); $('#n0').disabled = true; go(0);
+};
+
+$('#setList').onclick = e => {
+  const b = e.target.closest('.opt'); if(!b) return;
+  S.setting = b.dataset.id; S.perm = null; renderSettings();
+};
+$('#permList').onclick = e => {
+  const b = e.target.closest('.opt'); if(!b) return;
+  S.perm = b.dataset.id; renderSettings();
+};
+$('#inputList').onclick = e => {
+  const b = e.target.closest('.opt'); if(!b) return;
+  const id = b.dataset.id;
+  if(id === 'nothing'){ S.inputs = S.inputs.includes('nothing') ? [] : ['nothing']; }
+  else {
+    S.inputs = S.inputs.filter(x => x !== 'nothing');
+    S.inputs = S.inputs.includes(id) ? S.inputs.filter(x=>x!==id) : S.inputs.concat(id);
+  }
+  renderInputs();
+};
+
+renderProjects();
+</script>
+</body>
+</html>
