@@ -45,14 +45,20 @@ p.sub{margin:0 0 22px;color:var(--gray);font-size:.95rem;max-width:64ch}
 
 /* option lists */
 .opts{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px}
-.opts.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.opts li{display:flex}
+.opts.two{grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.opts.two{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.opts.two{grid-template-columns:1fr;gap:8px}}
 .opt{width:100%;text-align:left;background:var(--paper);border:2px solid var(--rule);border-radius:6px;
-  padding:14px 16px;font-family:var(--sans);font-size:.98rem;line-height:1.45;cursor:pointer;color:var(--ink)}
+  padding:15px 17px;font-family:var(--sans);font-size:.98rem;line-height:1.45;cursor:pointer;color:var(--ink);
+  display:flex;flex-direction:column;gap:3px}
+.opts.two .opt{min-height:118px}
+@media(max-width:560px){.opts.two .opt{min-height:0;padding:12px 14px}}
 .opt:hover{border-color:var(--khaki);background:var(--wash)}
 .opt:focus-visible{outline:3px solid var(--deepblue);outline-offset:2px}
 .opt[aria-pressed="true"]{border-color:var(--cardinal);background:#FDF6F7;box-shadow:inset 0 0 0 1px var(--cardinal)}
 .opt .t{font-weight:700;display:block}
-.opt .d{display:block;color:var(--gray);font-size:.86rem;margin-top:3px}
+.opt .d{display:block;color:var(--gray);font-size:.86rem;margin-top:0}
 .opt[aria-pressed="true"] .d{color:#6a4c50}
 
 /* teaching interstitial */
@@ -96,6 +102,7 @@ p.sub{margin:0 0 22px;color:var(--gray);font-size:.95rem;max-width:64ch}
 .chip.best{background:var(--forest);color:#fff}
 .chip.good{background:var(--khaki);color:#fff}
 .chip.cond{background:var(--gold);color:#3a2f00}
+.chip.weak{background:var(--tan);color:var(--olive)}
 .chip.no{background:var(--gray);color:#fff}
 .res ul.why{margin:0;padding-left:20px;font-size:.93rem;line-height:1.55}
 .res ul.why li{margin-bottom:6px}
@@ -223,39 +230,39 @@ code{background:var(--wash);padding:1px 5px;border-radius:3px;font-size:.88em}
    ============================================================ */
 
 const TOOLS = [
-  { id:'quicksearch', name:'The Library’s databases (QuickSearch)', vendor:'Iowa State University Library',
+  { id:'quicksearch', name:'The Library’s databases (QuickSearch)', vendor:'Iowa State University Library', does:['find'],
     tier:'confidential', notAI:true, citationBasis:'index',
     paths:[{kind:'isu', label:'lib.iastate.edu — free, and a librarian comes with it'}],
     p:{ scholarlyIndex:true, authoritative:true, reproducible:true, longContext:false,
         corpus:'licensed scholarly databases, indexed by people and vendors rather than predicted' } },
 
-  { id:'scholar', name:'Google Scholar', vendor:'Google', tier:'low', notAI:true, citationBasis:'index',
+  { id:'scholar', name:'Google Scholar', vendor:'Google', tier:'low', notAI:true, citationBasis:'index', does:['find'],
     paths:[{kind:'free', label:'scholar.google.com — free. Set Library Links to Iowa State in Settings to get full text'}],
     p:{ scholarlyIndex:true, authoritative:true, reproducible:true,
         corpus:'a very broad scholarly index, including paywalled metadata, preprints and grey literature',
         lean:'breadth is both the strength and the weakness — no quality filter, no controlled vocabulary, predatory venues included' } },
 
-  { id:'scholarlabs', name:'Google Scholar Labs', vendor:'Google', tier:'low', citationBasis:'index',
+  { id:'scholarlabs', name:'Google Scholar Labs', vendor:'Google', tier:'low', citationBasis:'index', does:['find'],
     paths:[{kind:'free', label:'scholar.google.com/labs — rolling access, not available to everyone yet'}],
     p:{ scholarlyIndex:true, aiLayer:true,
         corpus:'the Scholar index, with an AI layer that answers a research question and shows which indexed papers it drew on',
         note:'The AI sits on top of a real index rather than on top of the open web, which is the distinction that matters.' } },
 
-  { id:'consensus', name:'Consensus', vendor:'Consensus', tier:'low', citationBasis:'index',
+  { id:'consensus', name:'Consensus', vendor:'Consensus', tier:'low', citationBasis:'index', does:['find'],
     paths:[{kind:'free', label:'consensus.app — limited free tier'},{kind:'paid', label:'Personal subscription'}],
     p:{ scholarlyIndex:true, deepResearch:true, corpus:'a scholarly index (broad questions are its strength)' } },
 
-  { id:'scite', name:'Scite', vendor:'Scite', tier:'low', citationBasis:'index',
+  { id:'scite', name:'Scite', vendor:'Scite', tier:'low', citationBasis:'index', does:['find'],
     paths:[{kind:'paid', label:'scite.ai — personal subscription'}],
     p:{ scholarlyIndex:true, deepResearch:true, corpus:'a scholarly index that also shows how later papers cite a work',
         lean:'STEM — thin in the humanities' } },
 
-  { id:'scispace', name:'SciSpace', vendor:'SciSpace', tier:'low', citationBasis:'index',
+  { id:'scispace', name:'SciSpace', vendor:'SciSpace', tier:'low', citationBasis:'index', does:['find','transform'],
     paths:[{kind:'paid', label:'typeset.io — personal subscription'}],
     p:{ scholarlyIndex:true, deepResearch:true, groundInDocs:'partial', corpus:'a scholarly index',
         lean:'decent humanities coverage' } },
 
-  { id:'chatgpt', name:'ChatGPT', vendor:'OpenAI', tier:'low', citationBasis:'retrieval',
+  { id:'chatgpt', name:'ChatGPT', vendor:'OpenAI', tier:'low', citationBasis:'retrieval', does:['find','generate','transform'],
     paths:[{kind:'free', label:'chatgpt.com — free tier, personal account'},
            {kind:'paid', label:'Paid tier, your own subscription'},
            {kind:'lab', label:'Pro account at the AI Innovation Studio, SIC 3112'}],
@@ -263,7 +270,7 @@ const TOOLS = [
     p:{ web:true, deepResearch:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
         corpus:'the open web', paidMatters:'Deeper research modes are a paid-tier feature, and for source-finding they are most of the difference.' } },
 
-  { id:'claude', name:'Claude', vendor:'Anthropic', tier:'low', citationBasis:'retrieval',
+  { id:'claude', name:'Claude', vendor:'Anthropic', tier:'low', citationBasis:'retrieval', does:['find','generate','transform'],
     paths:[{kind:'free', label:'claude.ai — free tier, personal account'},
            {kind:'paid', label:'Paid tier, your own subscription'},
            {kind:'lab', label:'Pro account at the AI Innovation Studio, SIC 3112'},
@@ -273,26 +280,26 @@ const TOOLS = [
         groundInDocs:'partial', corpus:'the open web',
         paidMatters:'Extended reasoning and research modes are paid-tier features.' } },
 
-  { id:'gemini', name:'Google Gemini', vendor:'Google', tier:'confidential', citationBasis:'retrieval',
+  { id:'gemini', name:'Google Gemini', vendor:'Google', tier:'confidential', citationBasis:'retrieval', does:['find','generate','transform'],
     paths:[{kind:'isu', label:'gemini.google.com, signed in with your ISU account'}],
     verify:'Hover the account icon to confirm the ISU account is the active one.',
     p:{ web:true, deepResearch:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
         corpus:'the open web',
         scholarWeak:'Its default consumer tuning leans toward general web content, and it has been the weakest of the frontier tools for scholarly source-finding in practice. Verify this against your own testing before relying on it.' } },
 
-  { id:'copilot', name:'Microsoft Copilot', vendor:'Microsoft', tier:'confidential', citationBasis:'retrieval',
+  { id:'copilot', name:'Microsoft Copilot', vendor:'Microsoft', tier:'confidential', citationBasis:'retrieval', does:['find','generate','transform'],
     paths:[{kind:'isu', label:'copilot.microsoft.com, or inside Word, Excel and Outlook, signed in with your ISU account'}],
     verify:'Look for the green shield. No shield means you are not in the protected version.',
     p:{ web:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
         corpus:'the open web and your Microsoft 365 files' } },
 
-  { id:'notebooklm', name:'Google NotebookLM', vendor:'Google', tier:'confidential', citationBasis:'none',
+  { id:'notebooklm', name:'Google NotebookLM', vendor:'Google', tier:'confidential', citationBasis:'none', does:['transform'],
     paths:[{kind:'isu', label:'notebooklm.google.com, signed in with your ISU account'}],
     verify:'Hover the account icon to confirm the ISU account is the active one.',
     p:{ web:false, groundInDocs:true, longContext:true, multimodal:false, code:false,
         corpus:'only the documents you give it' } },
 
-  { id:'media', name:'Midjourney, Runway, Adobe Firefly', vendor:'various', tier:'unverified', citationBasis:'none',
+  { id:'media', name:'Midjourney, Runway, Adobe Firefly', vendor:'various', tier:'unverified', citationBasis:'none', does:['make'],
     paths:[{kind:'lab', label:'Pro accounts at the AI Innovation Studio, SIC 3112'},
            {kind:'paid', label:'Your own subscription'}],
     tierNote:'The Studio is a different access path from ITS approval. Do not assume the ISU data rules carry over.',
@@ -328,53 +335,53 @@ const PROJECTS = [
 ];
 
 const TASKS = {
-  orient:      { label:'Get oriented to an unfamiliar topic', d:'You need the lay of the land and the vocabulary.',
+  orient:      { kinds:['find','generate'], label:'Get oriented to an unfamiliar topic', d:'You need the lay of the land and the vocabulary.',
                  needs:['web'], loves:['deepResearch','scholarlyIndex'] },
-  findsources: { label:'Find scholarly sources', d:'You need real, citable, existing literature.',
+  findsources: { kinds:['find'], label:'Find scholarly sources', d:'You need real, citable, existing literature.',
                  needs:[], loves:['authoritative'], citationCritical:true },
-  screen:      { label:'Screen a pile of results down to what matters', d:'You have 200 hits and need 30.',
+  screen:      { kinds:['find','transform'], label:'Screen a pile of results down to what matters', d:'You have 200 hits and need 30.',
                  needs:['longContext'], loves:['scholarlyIndex'] },
-  narrow:      { label:'Narrow a broad question into an arguable one', d:'From "social media and teens" to something you can actually defend.',
+  narrow:      { kinds:['generate'], label:'Narrow a broad question into an arguable one', d:'From "social media and teens" to something you can actually defend.',
                  needs:[], loves:['deepResearch'], technique:'interview' },
-  outline:     { label:'Find a structure for what you already have', d:'You have the pieces; you need the order.',
+  outline:     { kinds:['transform','generate'], label:'Find a structure for what you already have', d:'You have the pieces; you need the order.',
                  needs:[], loves:['longContext'] },
-  draft:       { label:'Produce the actual prose', d:'Turning your thinking into paragraphs.',
+  draft:       { kinds:['generate'], label:'Produce the actual prose', d:'Turning your thinking into paragraphs.',
                  needs:[], self:true },
-  revise:      { label:'Revise and tighten your own writing', d:'You wrote it; you want it sharper.',
+  revise:      { kinds:['transform'], label:'Revise and tighten your own writing', d:'You wrote it; you want it sharper.',
                  needs:[], loves:['longContext'] },
-  cite:        { label:'Wrangle citations and references', d:'Extract, format, get them into Zotero.',
+  cite:        { kinds:['transform'], label:'Wrangle citations and references', d:'Extract, format, get them into Zotero.',
                  needs:['longContext'], verifyEach:true },
-  summarize:   { label:'Summarize documents you already have', d:'Long things, shorter.',
+  summarize:   { kinds:['transform'], label:'Summarize documents you already have', d:'Long things, shorter.',
                  needs:['longContext'], loves:['groundInDocs'] },
-  compare:     { label:'Compare several documents against each other', d:'What do these six sources disagree about?',
+  compare:     { kinds:['transform'], label:'Compare several documents against each other', d:'What do these six sources disagree about?',
                  needs:['longContext'], loves:['groundInDocs'] },
-  synthesize:  { label:'Synthesize a body of literature into an argument', d:'The claim that ties it together.',
+  synthesize:  { kinds:['generate','transform'], label:'Synthesize a body of literature into an argument', d:'The claim that ties it together.',
                  needs:[], self:true },
-  extract:     { label:'Pull specific facts or data out of documents', d:'Every sample size, every date, into a table.',
+  extract:     { kinds:['transform'], label:'Pull specific facts or data out of documents', d:'Every sample size, every date, into a table.',
                  needs:['longContext'], loves:['groundInDocs'], verifyEach:true },
-  translate:   { label:'Make dense text easier to understand', d:'Plain-language version of something forbidding.',
+  translate:   { kinds:['transform','generate'], label:'Make dense text easier to understand', d:'Plain-language version of something forbidding.',
                  needs:[], loves:['longContext'] },
-  quizme:      { label:'Quiz yourself on material you are learning', d:'Active recall, one question at a time.',
+  quizme:      { kinds:['generate','transform'], label:'Quiz yourself on material you are learning', d:'Active recall, one question at a time.',
                  needs:[], loves:['groundInDocs'], technique:'quiz' },
-  probe:       { label:'Test where a tool is reliable and where it is not', d:'Find the edges before you trust it.',
+  probe:       { kinds:['generate'], label:'Test where a tool is reliable and where it is not', d:'Find the edges before you trust it.',
                  needs:[], technique:'probe' },
-  brainstorm:  { label:'Generate options you have not thought of', d:'Ten alternatives, including bad ones.',
+  brainstorm:  { kinds:['generate'], label:'Generate options you have not thought of', d:'Ten alternatives, including bad ones.',
                  needs:[] },
-  codegen:     { label:'Write a script or small program', d:'Something that does not exist yet.',
+  codegen:     { kinds:['generate'], label:'Write a script or small program', d:'Something that does not exist yet.',
                  needs:['code'], loves:['codeStrength'] },
-  debug:       { label:'Fix code that is broken', d:'It runs wrong, or does not run.',
+  debug:       { kinds:['generate','transform'], label:'Fix code that is broken', d:'It runs wrong, or does not run.',
                  needs:['code'], loves:['codeStrength'] },
-  explaincode: { label:'Understand code someone else wrote', d:'Walk me through what this does.',
+  explaincode: { kinds:['transform','generate'], label:'Understand code someone else wrote', d:'Walk me through what this does.',
                  needs:['code'] },
-  dataclean:   { label:'Clean or restructure a dataset', d:'Messy rows into usable ones.',
+  dataclean:   { kinds:['transform','generate'], label:'Clean or restructure a dataset', d:'Messy rows into usable ones.',
                  needs:['code'] },
-  dataviz:     { label:'Build a chart or visualization', d:'Make the numbers legible.',
+  dataviz:     { kinds:['generate','transform'], label:'Build a chart or visualization', d:'Make the numbers legible.',
                  needs:['code'] },
-  datainterp:  { label:'Interpret what the data actually means', d:'The inference, not the chart.',
+  datainterp:  { kinds:['generate','transform'], label:'Interpret what the data actually means', d:'The inference, not the chart.',
                  needs:[], self:true },
-  media:       { label:'Generate images, video, or slide media', d:'Visual assets from a description.',
+  media:       { kinds:['make'], label:'Generate images, video, or slide media', d:'Visual assets from a description.',
                  needs:['media'] },
-  imageread:   { label:'Read information out of an image or figure', d:'What does this chart/scan/photo show?',
+  imageread:   { kinds:['transform'], label:'Read information out of an image or figure', d:'What does this chart/scan/photo show?',
                  needs:['multimodal'] }
 };
 
@@ -454,6 +461,8 @@ const TECHNIQUES = {
     d:'This is the part that has actually got harder. When the tool retrieved the paper, it exists — so confirming existence no longer tells you much. Open it and check three things: does it support the claim being made, is it current, and is the venue one you would cite on purpose.' },
   corpus:    { n:'Ask what it could not see',
     d:'A web-searching tool shows you what is open and well-indexed. Run the same question in QuickSearch or Google Scholar and compare. If the two lists barely overlap, the gap is your answer — and if your advisor names a paper it never surfaced, that is a corpus problem, not a relevance judgment.' },
+  reverse:   { n:'Make it show you the structure you already have',
+    d:'Hand it your material and ask what the organising principle <em>currently</em> is, before you ask for a better one. If it cannot name your structure, you do not have one yet — and that is the finding, not a failure of the prompt.' },
   open:      { n:'Ask for the case against, not just the case for',
     d:'&ldquo;Prove that X is true&rdquo; will filter out contradictory evidence, because that is what you asked for. Ask for supporting and opposing evidence in the same breath.' }
 };
@@ -537,6 +546,10 @@ function evaluate(tool){
   const task = TASKS[S.task];
   const why = [];
   let level = 'open', grade = 'good';
+  /* `fit` tracks whether anything affirmatively recommends this tool FOR THIS TASK.
+     Permission and data cautions must never raise the grade — a warning is not a
+     point in a tool's favour, and an earlier version of this engine scored it as one. */
+  let fit = false;
 
   // --- permission layer: hard blocks first ---
   if(S.setting === 'course' && S.perm === 'banned'){
@@ -588,6 +601,18 @@ function evaluate(tool){
     why.push(`<b>Silence is not permission.</b> The syllabus says nothing, which means you should ask — and ask about <em>this</em> assignment, not about the course in general.`);
   }
 
+  // --- class layer: is this even the kind of work the tool does? ---
+  const DOES = { find:'finds records that already exist',
+                 generate:'writes and reasons in prose',
+                 transform:'works over material you hand it',
+                 make:'produces images, audio and video' };
+  const kinds = task.kinds || [];
+  if(kinds.length && !kinds.some(k => tool.does.includes(k))){
+    return { level:'closed', grade:'no', terse:true,
+      short:'only ' + tool.does.map(d => DOES[d]).join(', and '),
+      why:[`<b>A different kind of tool.</b> ${esc(tool.name)} ${tool.does.map(d=>DOES[d]).join(', and ')}. This task needs something that ${kinds.map(k=>DOES[k]).join(' or ')}.`] };
+  }
+
   // --- capability layer ---
   for(const need of (task.needs || [])){
     if(!tool.p[need]){
@@ -615,12 +640,13 @@ function evaluate(tool){
       ]};
     }
     if(tool.citationBasis === 'index'){
-      grade = (grade==='cond') ? 'cond' : 'best';
+      fit = true; grade = (grade==='cond') ? 'cond' : 'best';
       why.push(`<b>Its citations are records, not predictions.</b> ${esc(tool.name)} returns entries that exist in ${esc(tool.p.corpus)} because they were indexed, not because they were generated. Fabrication is not a failure mode here.`);
       if(tool.p.aiLayer) why.push(`<b>The AI layer sits on a real index.</b> ${esc(tool.p.note)}`);
       if(tool.p.reproducible) why.push(`<b>Your search is a method you can write down.</b> A query you can state, re-run and hand to a co-author — which is what a literature review section actually has to contain.`);
     }
     if(tool.citationBasis === 'retrieval'){
+      fit = true;
       if(level==='open'){ level='cond'; grade='cond'; }
       why.push(`<b>Fabrication is largely solved here — and that is not the same as suitable.</b> When ${esc(tool.name)} is genuinely searching and reading pages, its citations are grounded in documents it actually fetched, and made-up references have become rare. The old warning about invented citations is close to out of date for this mode.`);
       why.push(`<b>The live problem is coverage, not invention.</b> It searches ${esc(tool.p.corpus)}, so it sees paywalled literature mainly as abstracts and landing pages. It systematically over-represents whatever is open and well-indexed. Every citation is real; the <em>sample</em> is skewed — and nothing on screen shows you that.`);
@@ -634,7 +660,7 @@ function evaluate(tool){
 
   for(const love of (task.loves || [])){
     if(tool.p[love]){
-      grade = (grade==='cond') ? 'cond' : 'best';
+      fit = true; grade = (grade==='cond') ? 'cond' : 'best';
       const praise = {
         deepResearch: `<b>Has a deeper research mode</b> — and that mode is doing most of the work. The ordinary chat answer for this task is noticeably weaker, so make sure you have actually switched into it.`,
         scholarlyIndex: `<b>Searches real literature</b> rather than the open web.`,
@@ -660,8 +686,11 @@ function evaluate(tool){
     why.push(`<b>Consumer terms, whatever you are paying.</b> ${esc(tool.tierNote || '')} Nobody at Iowa State negotiated on your behalf here — and a paid tier buys capability, not a different agreement about your data.`);
   }
 
-  if(!why.length) why.push(`<b>Workable, unremarkable.</b> Nothing about ${esc(tool.name)} makes it the obvious pick for this, and nothing rules it out.`);
-  return { level, grade, why };
+  if(!fit){
+    if(grade === 'best') grade = 'good';
+    why.unshift(`<b>Workable, and nothing more.</b> ${esc(tool.name)} does this kind of work, but no property of it makes it a better choice here than its peers. For this task the tool is not the interesting variable — the technique is.`);
+  }
+  return { level, grade, fit, why };
 }
 
 function pickTechniques(tool){
@@ -674,7 +703,8 @@ function pickTechniques(tool){
     out.push(TECHNIQUES.verify);
   }
   if(tool.p.groundInDocs === true) out.push(TECHNIQUES.ground);
-  if(['narrow','outline','brainstorm','synthesize','datainterp'].includes(S.task)) out.push(TECHNIQUES.open);
+  if(['outline','screen','revise'].includes(S.task)) out.push(TECHNIQUES.reverse);
+  if(['narrow','brainstorm','synthesize','datainterp'].includes(S.task)) out.push(TECHNIQUES.open);
   if(['orient','summarize','compare','translate'].includes(S.task)) out.push(TECHNIQUES.delta);
   if(!out.length) out.push(TECHNIQUES.iterate);
   return out.slice(0,2);
@@ -718,9 +748,15 @@ function renderResults(){
   }
 
   const evals = TOOLS.map(t => ({ tool:t, ev:evaluate(t) }));
+  /* A tool that merely survived the rules is not a recommendation. Anything
+     with no affirmative reason to be here sorts below anything that has one. */
   const order = { best:0, good:1, cond:2, no:3 };
-  const open = evals.filter(e => e.ev.level === 'open').sort((a,b)=>order[a.ev.grade]-order[b.ev.grade]);
-  const cond = evals.filter(e => e.ev.level === 'cond');
+  /* Sort by grade, then by whether anything affirmatively fits. Ties used to fall
+     back to array order, which quietly recommended whichever tool I happened to
+     have typed first. */
+  const rank = (a,b) => (order[a.ev.grade]-order[b.ev.grade]) || ((a.ev.fit?0:1)-(b.ev.fit?0:1));
+  const open = evals.filter(e => e.ev.level === 'open').sort(rank);
+  const cond = evals.filter(e => e.ev.level === 'cond').sort(rank);
   const closed = evals.filter(e => e.ev.level === 'closed');
 
   const group = (list, cls, title, sub) => {
