@@ -103,6 +103,18 @@ p.sub{margin:0 0 22px;color:var(--gray);font-size:.95rem;max-width:64ch}
 .tech{margin-top:12px;padding-top:11px;border-top:1px dashed var(--rule);font-size:.92rem}
 .tech b{font-family:var(--serif);font-size:.95rem}
 .getit{margin-top:9px;font-size:.85rem;color:var(--gray)}
+.paths{margin:0 0 11px;font-size:.85rem}
+.paths b{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--gray)}
+.paths ul{list-style:none;margin:5px 0 0;padding:0}
+.paths li{margin-bottom:3px;line-height:1.4}
+.paths .pk{display:inline-block;background:var(--tan);color:var(--olive);font-size:.66rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.paths .pk.soon{background:var(--deepblue);color:#fff}
+.paths em{color:var(--cardinal-dark);font-style:normal;font-weight:700}
+ul.terse{list-style:none;padding:0;margin:0;columns:2;column-gap:26px}
+ul.terse li{font-size:.88rem;color:var(--gray);margin-bottom:5px;break-inside:avoid;line-height:1.4}
+ul.terse li b{color:var(--ink);font-weight:700}
+@media(max-width:560px){ul.terse{columns:1}}
 
 /* plan */
 .plan{border:2px solid var(--ink);border-radius:6px;padding:22px 24px;margin-top:14px;background:var(--paper)}
@@ -211,80 +223,86 @@ code{background:var(--wash);padding:1px 5px;border-radius:3px;font-size:.88em}
    ============================================================ */
 
 const TOOLS = [
-  { id:'gemini', name:'Google Gemini', vendor:'Google',
-    access:'isu', where:'gemini.google.com, signed in with your ISU account',
-    verify:'Hover the account icon to confirm the ISU account is the active one.',
-    tier:'confidential',
-    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
-        longContext:true, multimodal:true, code:true, corpus:'the open web' } },
-
-  { id:'copilot', name:'Microsoft Copilot', vendor:'Microsoft',
-    access:'isu', where:'copilot.microsoft.com or inside Word/Excel/Outlook, signed in with your ISU account',
-    verify:'Look for the green shield. No shield means you are not in the protected version.',
-    tier:'confidential',
-    p:{ web:true, deepResearch:false, scholarlyIndex:false, groundInDocs:'partial',
-        longContext:true, multimodal:true, code:true, corpus:'the open web and your Microsoft 365 files' } },
-
-  { id:'notebooklm', name:'Google NotebookLM', vendor:'Google',
-    access:'isu', where:'notebooklm.google.com, signed in with your ISU account',
-    verify:'Hover the account icon to confirm the ISU account is the active one.',
-    tier:'confidential',
-    p:{ web:false, deepResearch:false, scholarlyIndex:false, groundInDocs:true,
-        longContext:true, multimodal:false, code:false, corpus:'only the documents you give it' } },
-
-  { id:'chatgpt-free', name:'ChatGPT (free tier)', vendor:'OpenAI',
-    access:'free', where:'chatgpt.com with a personal account',
-    verify:'',
-    tier:'low',
-    p:{ web:true, deepResearch:false, scholarlyIndex:false, groundInDocs:'partial',
-        longContext:true, multimodal:true, code:true, corpus:'the open web' } },
-
-  { id:'studio', name:'ChatGPT Plus, Midjourney, Runway, Firefly', vendor:'via the AI Innovation Studio',
-    access:'lab', where:'AI Innovation Studio, Student Innovation Center room 3112',
-    verify:'Students, faculty and staff only. This is a different access path from ITS approval — do not assume the ISU data rules carry over.',
-    tier:'unverified',
-    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
-        longContext:true, multimodal:true, code:true, media:true, corpus:'the open web' } },
-
-  { id:'claude', name:'Claude', vendor:'Anthropic',
-    access:'personal', where:'claude.ai — personal account, free or paid',
-    verify:'Not an ISU-provisioned tool. Treat it as a personal, unapproved service.',
-    tier:'low',
-    p:{ web:true, deepResearch:true, scholarlyIndex:false, groundInDocs:'partial',
-        longContext:true, multimodal:true, code:true, codeStrength:'high', corpus:'the open web' } },
-
-  { id:'consensus', name:'Consensus', vendor:'Consensus',
-    access:'personal', where:'consensus.app — personal account, free tier limited',
-    verify:'Not an ISU-provisioned tool.',
-    tier:'low',
-    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:false,
-        longContext:false, multimodal:false, code:false, corpus:'a scholarly index (broad topics are its strength)' } },
-
-  { id:'scite', name:'Scite', vendor:'Scite',
-    access:'personal', where:'scite.ai — subscription',
-    verify:'Not an ISU-provisioned tool.',
-    tier:'low',
-    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:false,
-        longContext:false, multimodal:false, code:false, lean:'STEM — thin in the humanities',
-        corpus:'a scholarly index with citation context' } },
-
-  { id:'scispace', name:'SciSpace', vendor:'SciSpace',
-    access:'personal', where:'typeset.io — subscription',
-    verify:'Not an ISU-provisioned tool.',
-    tier:'low',
-    p:{ web:false, deepResearch:true, scholarlyIndex:true, groundInDocs:'partial',
-        longContext:false, multimodal:false, code:false, lean:'decent humanities coverage',
-        corpus:'a scholarly index' } },
-
   { id:'quicksearch', name:'The Library’s databases (QuickSearch)', vendor:'Iowa State University Library',
-    access:'isu', where:'lib.iastate.edu — no AI required, and a librarian comes free',
-    verify:'',
-    tier:'confidential',
-    notAI:true,
-    p:{ web:false, deepResearch:false, scholarlyIndex:true, groundInDocs:false,
-        longContext:false, multimodal:false, code:false, authoritative:true,
-        corpus:'licensed scholarly databases, indexed by humans and vendors rather than predicted' } }
+    tier:'confidential', notAI:true, citationBasis:'index',
+    paths:[{kind:'isu', label:'lib.iastate.edu — free, and a librarian comes with it'}],
+    p:{ scholarlyIndex:true, authoritative:true, reproducible:true, longContext:false,
+        corpus:'licensed scholarly databases, indexed by people and vendors rather than predicted' } },
+
+  { id:'scholar', name:'Google Scholar', vendor:'Google', tier:'low', notAI:true, citationBasis:'index',
+    paths:[{kind:'free', label:'scholar.google.com — free. Set Library Links to Iowa State in Settings to get full text'}],
+    p:{ scholarlyIndex:true, authoritative:true, reproducible:true,
+        corpus:'a very broad scholarly index, including paywalled metadata, preprints and grey literature',
+        lean:'breadth is both the strength and the weakness — no quality filter, no controlled vocabulary, predatory venues included' } },
+
+  { id:'scholarlabs', name:'Google Scholar Labs', vendor:'Google', tier:'low', citationBasis:'index',
+    paths:[{kind:'free', label:'scholar.google.com/labs — rolling access, not available to everyone yet'}],
+    p:{ scholarlyIndex:true, aiLayer:true,
+        corpus:'the Scholar index, with an AI layer that answers a research question and shows which indexed papers it drew on',
+        note:'The AI sits on top of a real index rather than on top of the open web, which is the distinction that matters.' } },
+
+  { id:'consensus', name:'Consensus', vendor:'Consensus', tier:'low', citationBasis:'index',
+    paths:[{kind:'free', label:'consensus.app — limited free tier'},{kind:'paid', label:'Personal subscription'}],
+    p:{ scholarlyIndex:true, deepResearch:true, corpus:'a scholarly index (broad questions are its strength)' } },
+
+  { id:'scite', name:'Scite', vendor:'Scite', tier:'low', citationBasis:'index',
+    paths:[{kind:'paid', label:'scite.ai — personal subscription'}],
+    p:{ scholarlyIndex:true, deepResearch:true, corpus:'a scholarly index that also shows how later papers cite a work',
+        lean:'STEM — thin in the humanities' } },
+
+  { id:'scispace', name:'SciSpace', vendor:'SciSpace', tier:'low', citationBasis:'index',
+    paths:[{kind:'paid', label:'typeset.io — personal subscription'}],
+    p:{ scholarlyIndex:true, deepResearch:true, groundInDocs:'partial', corpus:'a scholarly index',
+        lean:'decent humanities coverage' } },
+
+  { id:'chatgpt', name:'ChatGPT', vendor:'OpenAI', tier:'low', citationBasis:'retrieval',
+    paths:[{kind:'free', label:'chatgpt.com — free tier, personal account'},
+           {kind:'paid', label:'Paid tier, your own subscription'},
+           {kind:'lab', label:'Pro account at the AI Innovation Studio, SIC 3112'}],
+    tierNote:'Free ChatGPT is approved for Low-sensitivity data only. Paying for a higher tier does not change that.',
+    p:{ web:true, deepResearch:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
+        corpus:'the open web', paidMatters:'Deeper research modes are a paid-tier feature, and for source-finding they are most of the difference.' } },
+
+  { id:'claude', name:'Claude', vendor:'Anthropic', tier:'low', citationBasis:'retrieval',
+    paths:[{kind:'free', label:'claude.ai — free tier, personal account'},
+           {kind:'paid', label:'Paid tier, your own subscription'},
+           {kind:'lab', label:'Pro account at the AI Innovation Studio, SIC 3112'},
+           {kind:'coming', label:'ISU accounts for faculty — expected; confirm status before relying on it'}],
+    tierNote:'Not currently an ISU-provisioned tool. Treat a personal account, paid or free, as a consumer service.',
+    p:{ web:true, deepResearch:true, longContext:true, multimodal:true, code:true, codeStrength:'high',
+        groundInDocs:'partial', corpus:'the open web',
+        paidMatters:'Extended reasoning and research modes are paid-tier features.' } },
+
+  { id:'gemini', name:'Google Gemini', vendor:'Google', tier:'confidential', citationBasis:'retrieval',
+    paths:[{kind:'isu', label:'gemini.google.com, signed in with your ISU account'}],
+    verify:'Hover the account icon to confirm the ISU account is the active one.',
+    p:{ web:true, deepResearch:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
+        corpus:'the open web',
+        scholarWeak:'Its default consumer tuning leans toward general web content, and it has been the weakest of the frontier tools for scholarly source-finding in practice. Verify this against your own testing before relying on it.' } },
+
+  { id:'copilot', name:'Microsoft Copilot', vendor:'Microsoft', tier:'confidential', citationBasis:'retrieval',
+    paths:[{kind:'isu', label:'copilot.microsoft.com, or inside Word, Excel and Outlook, signed in with your ISU account'}],
+    verify:'Look for the green shield. No shield means you are not in the protected version.',
+    p:{ web:true, longContext:true, multimodal:true, code:true, groundInDocs:'partial',
+        corpus:'the open web and your Microsoft 365 files' } },
+
+  { id:'notebooklm', name:'Google NotebookLM', vendor:'Google', tier:'confidential', citationBasis:'none',
+    paths:[{kind:'isu', label:'notebooklm.google.com, signed in with your ISU account'}],
+    verify:'Hover the account icon to confirm the ISU account is the active one.',
+    p:{ web:false, groundInDocs:true, longContext:true, multimodal:false, code:false,
+        corpus:'only the documents you give it' } },
+
+  { id:'media', name:'Midjourney, Runway, Adobe Firefly', vendor:'various', tier:'unverified', citationBasis:'none',
+    paths:[{kind:'lab', label:'Pro accounts at the AI Innovation Studio, SIC 3112'},
+           {kind:'paid', label:'Your own subscription'}],
+    tierNote:'The Studio is a different access path from ITS approval. Do not assume the ISU data rules carry over.',
+    p:{ media:true, multimodal:true, corpus:'their own training data' } }
 ];
+
+/* Access paths are properties of a tool, not tools of their own. The AI
+   Innovation Studio is a *route to a paid tier*, which is why it shows up
+   attached to ChatGPT, Claude and the media tools rather than as its own row. */
+const PATH_LABEL = { isu:'Through Iowa State', free:'Free tier', paid:'Paid tier', lab:'AI Innovation Studio', coming:'Expected' };
 
 /* Projects -> the steps inside them. `self:true` marks a step where the
    honest recommendation is to do it yourself. */
@@ -313,7 +331,7 @@ const TASKS = {
   orient:      { label:'Get oriented to an unfamiliar topic', d:'You need the lay of the land and the vocabulary.',
                  needs:['web'], loves:['deepResearch','scholarlyIndex'] },
   findsources: { label:'Find scholarly sources', d:'You need real, citable, existing literature.',
-                 needs:['scholarlyIndex'], loves:['authoritative'], fabrication:true },
+                 needs:[], loves:['authoritative'], citationCritical:true },
   screen:      { label:'Screen a pile of results down to what matters', d:'You have 200 hits and need 30.',
                  needs:['longContext'], loves:['scholarlyIndex'] },
   narrow:      { label:'Narrow a broad question into an arguable one', d:'From "social media and teens" to something you can actually defend.',
@@ -431,7 +449,11 @@ const TECHNIQUES = {
   iterate:   { n:'Expect the first answer to be the worst one',
     d:'The opening response is a starting position. Tell it what is wrong and why. Three rounds beats one long prompt.' },
   verify:    { n:'Verify every item separately, and not by asking the tool',
-    d:'Ask a model whether its own citation is real and it will generally tell you yes. Check each one in QuickSearch or Google Scholar instead. One fabricated source in a reference list costs more than the time you saved.' },
+    d:'Ask a model whether its own citation is real and it will generally tell you yes — it is the worst available witness about itself. Check each one somewhere else.' },
+  verifyRead: { n:'Check what the source says, not just that it exists',
+    d:'This is the part that has actually got harder. When the tool retrieved the paper, it exists — so confirming existence no longer tells you much. Open it and check three things: does it support the claim being made, is it current, and is the venue one you would cite on purpose.' },
+  corpus:    { n:'Ask what it could not see',
+    d:'A web-searching tool shows you what is open and well-indexed. Run the same question in QuickSearch or Google Scholar and compare. If the two lists barely overlap, the gap is your answer — and if your advisor names a paper it never surfaced, that is a corpus problem, not a relevance judgment.' },
   open:      { n:'Ask for the case against, not just the case for',
     d:'&ldquo;Prove that X is true&rdquo; will filter out contradictory evidence, because that is what you asked for. Ask for supporting and opposing evidence in the same breath.' }
 };
@@ -501,6 +523,15 @@ function renderInputs(){
   $('#inputUnpack').innerHTML = blocks;
 }
 
+/* ---- access-path helpers ---- */
+function usablePaths(tool){
+  let ps = tool.paths.filter(x => x.kind !== 'coming');
+  if(S.setting === 'community') ps = ps.filter(x => x.kind === 'free' || x.kind === 'paid');
+  return ps;
+}
+function comingPaths(tool){ return tool.paths.filter(x => x.kind === 'coming'); }
+function hasKind(tool, k){ return tool.paths.some(x => x.kind === k); }
+
 /* ---- the evaluator ---- */
 function evaluate(tool){
   const task = TASKS[S.task];
@@ -514,95 +545,119 @@ function evaluate(tool){
     ]};
   }
 
+  if(!usablePaths(tool).length){
+    return { level:'closed', grade:'no', why:[
+      S.setting === 'community'
+        ? `<b>No door open to you.</b> Every route to ${esc(tool.name)} runs through an Iowa State sign-in or the AI Innovation Studio, and the Studio serves students, faculty and staff only. Extension&rsquo;s community programming and Parks Library are the doors that are actually open.`
+        : `<b>No access path available.</b>`
+    ]};
+  }
+
   const sensitive = S.inputs.some(i => ['confid','people','thirdparty'].includes(i));
   if(sensitive && tool.tier !== 'confidential'){
     const label = S.inputs.includes('confid') ? 'institutional confidential information'
                 : S.inputs.includes('people') ? 'information about identifiable people'
-                : 'someone else’s unpublished work';
+                : 'someone else&rsquo;s unpublished work';
     return { level:'closed', grade:'no', why:[
-      `<b>Not approved for what you are putting in.</b> You are handling ${label}, and ${esc(tool.name)} is ${tool.tier==='low'?'approved for low-sensitivity data only':'not verified for sensitive data'}. This is a closed door, not a judgment call.`
-    ]};
+      `<b>Not approved for what you are putting in.</b> You are handling ${label}, and ${esc(tool.name)} is ${tool.tier==='low'?'approved for low-sensitivity data only':'not verified for sensitive data'}. This is a closed door, not a judgment call.`,
+      hasKind(tool,'paid') ? `<b>And paying does not open it.</b> A personal paid subscription is still a consumer agreement. The higher tier buys you capability, not different terms — this is the single most common misreading among people who are otherwise careful.` : ''
+    ].filter(Boolean)};
   }
   if(S.inputs.includes('thirdparty') && tool.tier === 'confidential'){
-    level = 'cond'; grade = 'cond';
-    why.push(`<b>Approved is not the same as permitted.</b> ${esc(tool.name)} clears Iowa State’s data rules, but a reviewer agreement or a colleague’s trust is a second layer that ITS does not speak for. Check the contract before the capability.`);
+    level='cond'; grade='cond';
+    why.push(`<b>Approved is not the same as permitted.</b> ${esc(tool.name)} clears Iowa State&rsquo;s data rules, but a reviewer agreement or a colleague&rsquo;s trust is a second layer that ITS does not speak for. Check the contract before the capability.`);
   }
   if(S.inputs.includes('people') && tool.tier === 'confidential'){
-    level = 'cond'; grade = 'cond';
+    level='cond'; grade='cond';
     why.push(`<b>Approved, and still contingent on your protocol.</b> ${esc(tool.name)} is cleared for Confidential data when you are signed in with ISU credentials — but your IRB protocol and consent language govern independently, and they are what you have to satisfy.`);
   }
   if(S.inputs.includes('licensed') && !tool.notAI){
-    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
+    if(level==='open'){ level='cond'; grade='cond'; }
     why.push(tool.p.groundInDocs === true
       ? `<b>Licensed content: lower risk here, but still a license question.</b> ${esc(tool.name)} keeps your documents inside a workspace rather than sending them into an open chat, which is the better shape. Whether the license permits it at all is still a question for a librarian.`
-      : `<b>Licensed content: check the license, not the AI policy.</b> Uploading subscription PDFs to ${esc(tool.name)} is governed by the publisher’s terms. The tool’s data tier is irrelevant to that question.`);
+      : `<b>Licensed content: check the license, not the AI policy.</b> Uploading subscription PDFs to ${esc(tool.name)} is governed by the publisher&rsquo;s terms. The tool&rsquo;s data tier is irrelevant to that question.`);
+  }
+  if(S.inputs.includes('licensed') && tool.notAI){
+    why.push(`<b>This is what the license is <em>for</em>.</b> Reading, searching and downloading subscription content through the Library is the permitted use. The license question only arises when the content leaves for somewhere else.`);
   }
   if(S.setting === 'course' && S.perm === 'unknown'){
-    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
+    if(level==='open'){ level='cond'; grade='cond'; }
     why.push(`<b>Read the syllabus first.</b> Everything below is provisional until you know what your instructor actually said. This takes two minutes and it is the layer most likely to bite you.`);
   }
   if(S.setting === 'course' && S.perm === 'silent'){
     why.push(`<b>Silence is not permission.</b> The syllabus says nothing, which means you should ask — and ask about <em>this</em> assignment, not about the course in general.`);
-  }
-  if(S.setting === 'community' && tool.access === 'isu' && tool.id !== 'quicksearch'){
-    return { level:'closed', grade:'no', why:[
-      `<b>Requires an ISU login you do not have.</b> ${esc(tool.name)} is protected by the university sign-in, and the protections come from that sign-in. Extension’s community programming and Parks Library are the doors that are actually open to you.`
-    ]};
-  }
-  if(S.setting === 'community' && tool.access === 'lab'){
-    return { level:'closed', grade:'no', why:[
-      `<b>Not open to community members.</b> The AI Innovation Studio serves students, faculty and staff only.`
-    ]};
   }
 
   // --- capability layer ---
   for(const need of (task.needs || [])){
     if(!tool.p[need]){
       const reasons = {
-        scholarlyIndex: `<b>Does not search a scholarly index.</b> ${esc(tool.name)} searches ${esc(tool.p.corpus)}. It can help you decide <em>what</em> to look for, but any citation it hands you is a prediction of what a citation looks like, not a record of one that exists.`,
-        code:      `<b>Does not generate code.</b> ${esc(tool.name)} is built for ${esc(tool.p.corpus)}.`,
-        multimodal:`<b>Cannot read images.</b> ${esc(tool.name)} handles text only.`,
-        media:     `<b>Does not generate images or video.</b>`,
+        code:       `<b>Does not generate code.</b> ${esc(tool.name)} works over ${esc(tool.p.corpus)}.`,
+        multimodal: `<b>Cannot read images.</b> ${esc(tool.name)} handles text only.`,
+        media:      `<b>Does not generate images or video.</b>`,
         longContext:`<b>Not built to hold long documents.</b> ${esc(tool.name)} works over ${esc(tool.p.corpus)} rather than over material you supply.`,
-        web:       `<b>Does not search the web.</b> ${esc(tool.name)} works only from ${esc(tool.p.corpus)}.`
+        web:        `<b>Does not search the web.</b> ${esc(tool.name)} works only from ${esc(tool.p.corpus)}.`,
+        scholarlyIndex: `<b>Does not search a scholarly index.</b> ${esc(tool.name)} searches ${esc(tool.p.corpus)}.`
       };
-      return { level:'closed', grade:'no', why:[ reasons[need] || `<b>Not suited to this task.</b>` ]};
+      return { level:'closed', grade:'no', terse:true,
+               short:{ code:'does not generate code', multimodal:'cannot read images',
+                       media:'does not generate media', longContext:'does not work over documents you supply',
+                       web:'does not search the web', scholarlyIndex:'does not search a scholarly index' }[need] || 'not built for this',
+               why:[ reasons[need] || `<b>Not suited to this task.</b>` ]};
+    }
+  }
+
+  // --- the citation question: what is a citation actually made of here? ---
+  if(task.citationCritical){
+    if(tool.citationBasis === 'none'){
+      return { level:'closed', grade:'no', why:[
+        `<b>Does not search for literature at all.</b> ${esc(tool.name)} works from ${esc(tool.p.corpus)}. It can do a great deal with sources you have already found; it cannot find them.`
+      ]};
+    }
+    if(tool.citationBasis === 'index'){
+      grade = (grade==='cond') ? 'cond' : 'best';
+      why.push(`<b>Its citations are records, not predictions.</b> ${esc(tool.name)} returns entries that exist in ${esc(tool.p.corpus)} because they were indexed, not because they were generated. Fabrication is not a failure mode here.`);
+      if(tool.p.aiLayer) why.push(`<b>The AI layer sits on a real index.</b> ${esc(tool.p.note)}`);
+      if(tool.p.reproducible) why.push(`<b>Your search is a method you can write down.</b> A query you can state, re-run and hand to a co-author — which is what a literature review section actually has to contain.`);
+    }
+    if(tool.citationBasis === 'retrieval'){
+      if(level==='open'){ level='cond'; grade='cond'; }
+      why.push(`<b>Fabrication is largely solved here — and that is not the same as suitable.</b> When ${esc(tool.name)} is genuinely searching and reading pages, its citations are grounded in documents it actually fetched, and made-up references have become rare. The old warning about invented citations is close to out of date for this mode.`);
+      why.push(`<b>The live problem is coverage, not invention.</b> It searches ${esc(tool.p.corpus)}, so it sees paywalled literature mainly as abstracts and landing pages. It systematically over-represents whatever is open and well-indexed. Every citation is real; the <em>sample</em> is skewed — and nothing on screen shows you that.`);
+      why.push(`<b>It is not a reproducible search.</b> No stated query, no controlled vocabulary, no result set you can re-run or hand to a co-author. For coursework that may not matter. For a literature review or anything methods-reportable, a chat transcript is not a search strategy.`);
+      why.push(`<b>What to verify has shifted.</b> Checking that a paper exists is now the easy half. The half that is left: does it actually say what the summary claims, is it current, and is the venue one you would cite on purpose.`);
+      if(tool.p.scholarWeak) why.push(`<b>Weaker than its peers at this specific job.</b> ${esc(tool.p.scholarWeak)}`);
+      if(tool.p.paidMatters) why.push(`<b>The tier matters here.</b> ${esc(tool.p.paidMatters)} A quick answer from the ordinary chat mode is a different thing from a deep search, and it is easy not to notice which one you got.`);
+      why.push(`<b>The fix for coverage is to change the corpus.</b> Connecting a scholarly index — Semantic Scholar and similar — to a chat tool turns a web searcher into an index-backed one, which is the actual remedy rather than better prompting. Still an emerging setup; <b>ask a librarian</b> where it stands.`);
     }
   }
 
   for(const love of (task.loves || [])){
     if(tool.p[love]){
-      grade = (grade === 'cond') ? 'cond' : 'best';
+      grade = (grade==='cond') ? 'cond' : 'best';
       const praise = {
         deepResearch: `<b>Has a deeper research mode</b> — and that mode is doing most of the work. The ordinary chat answer for this task is noticeably weaker, so make sure you have actually switched into it.`,
-        scholarlyIndex: `<b>Searches real literature</b> rather than predicting what literature sounds like. Its answers point at records that exist.`,
+        scholarlyIndex: `<b>Searches real literature</b> rather than the open web.`,
         groundInDocs: `<b>Works only from what you give it</b>, which is exactly right here. Nothing it says should come from outside your stack, and that makes it checkable.`,
-        authoritative: `<b>Nothing is generated.</b> Every result is a record a human or a vendor put there. Slower to skim, impossible to fabricate.`,
+        authoritative: `<b>Nothing is generated.</b> Every result is a record a human or a vendor put there.`,
         codeStrength: `<b>Strongest of these for someone still learning to code</b> — it explains as it goes rather than just emitting a block.`,
         longContext: `<b>Handles long material well</b>, including book-length texts and large stacks.`
       };
-      if(praise[love]) why.push(praise[love]);
+      if(praise[love] && !why.some(w=>w===praise[love])) why.push(praise[love]);
     }
   }
 
-  if(S.inputs.includes('licensed') && tool.notAI){
-    why.push(`<b>This is what the license is <em>for</em>.</b> Reading, searching and downloading subscription content through the Library is the permitted use. The license question only arises when the content leaves for somewhere else.`);
-  }
-  if(tool.p.lean) why.push(`<b>Coverage is uneven:</b> ${esc(tool.p.lean)}. Check that your field is one it actually indexes before you trust an empty result.`);
-
-  if(task.fabrication && !tool.p.scholarlyIndex && !tool.notAI){
-    why.push(`<b>Absence of results means nothing here.</b> If it does not surface a paper, that tells you about its corpus, not about the literature.`);
-  }
+  if(tool.p.lean) why.push(`<b>Coverage is uneven:</b> ${esc(tool.p.lean)}.`);
 
   if(tool.tier === 'confidential' && tool.verify && level !== 'closed'){
     why.push(`<b>The sign-in is the protection.</b> ${esc(tool.verify)} Signed out, it is a different service with different terms.`);
   }
   if(tool.tier === 'unverified'){
-    if(level === 'open'){ level = 'cond'; grade = 'cond'; }
-    why.push(`<b>Different access path, different rules.</b> ${esc(tool.verify)}`);
+    if(level==='open'){ level='cond'; grade='cond'; }
+    why.push(`<b>Different access path, different rules.</b> ${esc(tool.tierNote)}`);
   }
-  if(tool.access === 'personal' && !S.inputs.includes('nothing') && level !== 'closed'){
-    why.push(`<b>Personal subscription territory.</b> Nobody at Iowa State negotiated terms on your behalf here, and the cost is yours. Worth knowing that the tools best at finding literature are largely the ones the university does not provide.`);
+  if(tool.tier === 'low' && !tool.notAI && !S.inputs.includes('nothing') && level !== 'closed'){
+    why.push(`<b>Consumer terms, whatever you are paying.</b> ${esc(tool.tierNote || '')} Nobody at Iowa State negotiated on your behalf here — and a paid tier buys capability, not a different agreement about your data.`);
   }
 
   if(!why.length) why.push(`<b>Workable, unremarkable.</b> Nothing about ${esc(tool.name)} makes it the obvious pick for this, and nothing rules it out.`);
@@ -613,7 +668,11 @@ function pickTechniques(tool){
   const task = TASKS[S.task];
   const out = [];
   if(task.technique) out.push(TECHNIQUES[task.technique]);
-  if(task.verifyEach || task.fabrication) out.push(TECHNIQUES.verify);
+  if(task.citationCritical && tool.citationBasis === 'retrieval'){
+    out.push(TECHNIQUES.corpus, TECHNIQUES.verifyRead);
+  } else if(task.verifyEach || task.citationCritical){
+    out.push(TECHNIQUES.verify);
+  }
   if(tool.p.groundInDocs === true) out.push(TECHNIQUES.ground);
   if(['narrow','outline','brainstorm','synthesize','datainterp'].includes(S.task)) out.push(TECHNIQUES.open);
   if(['orient','summarize','compare','translate'].includes(S.task)) out.push(TECHNIQUES.delta);
@@ -674,10 +733,14 @@ function renderResults(){
         <h4>${esc(tool.name)}<span class="chip ${ev.grade}">${
           ev.grade==='best'?'Strong fit':ev.grade==='good'?'Workable':ev.grade==='cond'?'Conditional':'Not this'
         }</span></h4>
-        <p class="meta">${esc(tool.vendor)} &middot; ${esc(tool.where)}</p>
+        <p class="meta">${esc(tool.vendor)}</p>
+        ${cls!=='closed'?`<div class="paths"><b>How you get it:</b><ul>${
+          usablePaths(tool).map(x=>`<li><span class="pk">${PATH_LABEL[x.kind]}</span> ${esc(x.label)}${
+            x.kind==='lab'?' <em>— this is the route if you do not have a subscription of your own.</em>':''}</li>`).join('')
+        }${comingPaths(tool).map(x=>`<li><span class="pk soon">${PATH_LABEL[x.kind]}</span> ${esc(x.label)}</li>`).join('')}</ul></div>`:''}
         <ul class="why">${ev.why.map(w=>`<li>${w}</li>`).join('')}</ul>
         ${techs.length?`<div class="tech"><b>Technique that matters here:</b> ${techs.map(t=>`<br>&mdash; <b>${t.n}.</b> ${t.d}`).join('')}</div>`:''}
-        ${cls!=='closed' && !tool.notAI?`<div class="copybar"><button class="btn ghost handoff" data-tool="${tool.id}" style="padding:8px 14px;font-size:.85rem">Copy an opening prompt for ${esc(tool.name.split(' (')[0])}</button></div>`:''}
+        ${cls!=='closed' && !tool.notAI && tool.citationBasis!=='none'?`<div class="copybar"><button class="btn ghost handoff" data-tool="${tool.id}" style="padding:8px 14px;font-size:.85rem">Copy an opening prompt for ${esc(tool.name.split(' (')[0])}</button></div>`:''}
       </div>`;
     }).join('');
     return h;
@@ -685,7 +748,16 @@ function renderResults(){
 
   html += group(open, 'open', 'Open to you', 'Cleared on the rules you gave, and capable of the task.');
   html += group(cond, 'cond', 'Conditional', 'Possible, but something has to be resolved first — and the condition is the part worth reading.');
-  html += group(closed, 'closed', 'Closed, and why', 'Kept visible on purpose. A tool that is wrong for a reason teaches more than a tool that quietly disappears from a list.');
+  const closedTeach = closed.filter(e => !e.ev.terse);
+  const closedTerse  = closed.filter(e =>  e.ev.terse);
+  html += group(closedTeach, 'closed', 'Closed, and why',
+    'Kept visible on purpose. A tool that is <em>capable</em> and still wrong for a reason teaches more than a tool that quietly disappears from a list.');
+  if(closedTerse.length){
+    html += `<div class="grouphd">Not built for this <span class="cnt">${closedTerse.length}</span></div>
+      <p class="gsub">Nothing to argue about — these simply do something else.</p>
+      <ul class="terse">${closedTerse.map(({tool,ev}) =>
+        `<li><b>${esc(tool.name)}</b> — ${esc(ev.short)}</li>`).join('')}</ul>`;
+  }
 
   // the plan
   const bestPick = open[0] || cond[0];
@@ -697,7 +769,7 @@ function renderResults(){
       <dt>Circumstances</dt><dd>${esc(set.label)}${S.perm?`, syllabus ${esc(PERMS.find(p=>p.id===S.perm).label.toLowerCase())}`:''}${S.inputs.length?`; inputs include ${S.inputs.map(i=>esc(INPUTS.find(x=>x.id===i).label.toLowerCase())).join(', ')}`:''}</dd>
       <dt>Tool</dt><dd>${task.self?'<b>None — this step is yours.</b> ':''}${bestPick?esc(bestPick.tool.name):'Nothing on this list clears it.'}</dd>
       <dt>Technique</dt><dd>${bestPick?pickTechniques(bestPick.tool).map(t=>esc(t.n)).join('; '):'—'}</dd>
-      <dt>How I’ll check</dt><dd>${task.fabrication||task.verifyEach?'Verify every citation independently in QuickSearch or Google Scholar — not by asking the tool.':'Compare against a source I did not get from the tool, before anything leaves my hands.'}</dd>
+      <dt>How I’ll check</dt><dd>${task.citationCritical&&bestPick&&bestPick.tool.citationBasis==='retrieval'?'Run the same question in QuickSearch or Scholar and compare coverage; then open each source and confirm it says what was claimed.':task.citationCritical||task.verifyEach?'Verify every citation independently in QuickSearch or Google Scholar — not by asking the tool.':'Compare against a source I did not get from the tool, before anything leaves my hands.'}</dd>
       <dt>Still to resolve</dt><dd>${
         [ S.perm==='unknown'?'Read the syllabus':'',
           S.perm==='silent'?'Ask the instructor about this assignment specifically':'',
